@@ -6,6 +6,7 @@ MEng Biomedical Engineering at UCL (2025 to 2029). I work on machine learning fo
 
 ### Repositories
 
+- **[pursuit-drone](https://github.com/Pai-88/pursuit-drone)**: PURSUIT-1, a 92 mm quadcopter whose 4-layer PCB is its own airframe, built to follow one enrolled person. Board generated from a Python netlist, ESP32-S3 flight firmware, off-board face and body re-identification. Built and bench-tested; not yet flown.
 - **[pallor-hb](https://github.com/Pai-88/pallor-hb)**: anaemia screening from conjunctiva photographs. Found that the 710 records in a public benchmark are 383 distinct photographs, and measured how much that inflates reported AUROC (+0.176).
 - **[tt-scout](https://github.com/Pai-88/tt-scout)**: table tennis match analysis from one phone video. Points, winners, and 3D shot speeds with error bars, calibrated from the table itself.
 - **[watch-sentinel](https://github.com/Pai-88/watch-sentinel)**: illness early-warning from Apple Watch data against a personal robust baseline, with a SwiftUI HealthKit exporter. Validated on synthetic data so far.
