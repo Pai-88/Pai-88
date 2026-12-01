@@ -122,7 +122,7 @@ def render(created_year: int, weeks: list, days: dict[str, int]) -> str:
     nonzero = sorted(c for c in days.values() if c > 0) or [1]
     q = lambda p: nonzero[min(len(nonzero) - 1, int(p * len(nonzero)))]
     cuts = [q(0.25), q(0.5), q(0.75)]
-    shades = ["#161b22", "#30363d", "#6e7681", "#9198a1", "#f0f6fc"]
+    shades = ["#161b22", "#0e4429", "#11744f", "#34d399", "#a78bfa"]
 
     W, cell, gap = 1200, 14, 4
     grid_w = len(weeks) * (cell + gap) - gap
@@ -157,20 +157,21 @@ def render(created_year: int, weeks: list, days: dict[str, int]) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 460" width="{W}" height="460" role="img" aria-label="{total_all:,} contributions since {created_year}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#8a8f98"/><stop offset=".35" stop-color="#e6edf3"/><stop offset=".5" stop-color="#ffffff"/>
-      <stop offset=".65" stop-color="#e6edf3"/><stop offset="1" stop-color="#8a8f98"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/><stop offset=".5" stop-color="#e6edf3"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <radialGradient id="auraG" cx="0.12" cy="0.1" r="0.55"><stop offset="0" stop-color="#10b981" stop-opacity="0.16"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+    <radialGradient id="auraV" cx="0.9" cy="0.95" r="0.6"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.18"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <clipPath id="numClip"><text x="600" y="150" text-anchor="middle" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif" font-size="88" font-weight="700">{total_all:,}</text></clipPath>
     <style>
       .frame {{ fill: none; stroke: #30363d; }}
       .eyebrow {{ font: 500 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 7px; fill: #9198a1; }}
-      .big {{ font: 700 88px Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif; fill: url(#gold); }}
-      .since {{ font: italic 18px Didot, 'Bodoni 72', Georgia, serif; fill: #9198a1; }}
+      .big {{ font: 700 88px Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif; fill: url(#accent); }}
+      .since {{ font: italic 18px Didot, 'Bodoni 72', Georgia, serif; fill: #34d399; }}
       .val {{ font: 600 32px Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif; fill: #e6edf3; }}
       .lab {{ font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 4px; fill: #7d8590; }}
-      .sep {{ stroke: #c9ced6; stroke-opacity: .3; }}
+      .sep {{ stroke: #30363d; }}
       .small {{ font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 2px; fill: #6e7681; }}
       .rise {{ opacity: 0; animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }}
       .c {{ opacity: 0; animation: pop .5s ease-out forwards; transform-box: fill-box; transform-origin: center; }}
@@ -178,12 +179,14 @@ def render(created_year: int, weeks: list, days: dict[str, int]) -> str:
       .glint {{ animation: glint 5s ease-in-out 1.5s infinite; transform: translateX(-400px); }}
       @keyframes rise {{ from {{ opacity: 0; transform: translateY(12px) }} to {{ opacity: 1; transform: none }} }}
       @keyframes pop {{ from {{ opacity: 0; transform: scale(.3) }} to {{ opacity: 1; transform: scale(1) }} }}
-      @keyframes glow {{ 0%,100% {{ fill: #f0f6fc }} 50% {{ fill: #ffffff }} }}
+      @keyframes glow {{ 0%,100% {{ fill: #a78bfa }} 50% {{ fill: #c4b5fd }} }}
       @keyframes glint {{ 0% {{ transform: translateX(-400px) }} 35%,100% {{ transform: translateX(1300px) }} }}
       @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} .rise, .c {{ opacity: 1 }} .glint {{ opacity: 0 }} }}
     </style>
   </defs>
   <rect width="{W}" height="460" rx="12" fill="url(#bg)"/>
+  <rect width="{W}" height="460" rx="12" fill="url(#auraG)"/>
+  <rect width="{W}" height="460" rx="12" fill="url(#auraV)"/>
   <rect class="frame" x=".5" y=".5" width="{W-1}" height="459" rx="12" stroke-width="1"/>
 
   <g class="rise" style="animation-delay:.1s"><text class="eyebrow" x="600" y="58" text-anchor="middle">TOTAL CONTRIBUTIONS</text></g>

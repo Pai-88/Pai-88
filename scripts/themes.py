@@ -26,6 +26,18 @@ DARK_TO_LIGHT = {
     "#e6edf3": "#1f2328",  # main text
     "#f0f6fc": "#1f2328",
     "#ffffff": "#0d1117",  # highlights
+    # green and violet accents: deeper shades so they read on white
+    "#34d399": "#059669",
+    "#6ee7b7": "#047857",
+    "#10b981": "#10b981",
+    "#a78bfa": "#7c3aed",
+    "#c4b5fd": "#6d28d9",
+    "#8b5cf6": "#8b5cf6",
+    "#1f5c47": "#a7dcc5",  # green traces
+    "#4c3a85": "#cbbcf6",  # violet traces
+    "#11161f": "#f6f8fa",
+    "#0e4429": "#9be9a8",  # heatmap ramp (GitHub light greens)
+    "#11744f": "#40c463",
 }
 _PATTERN = re.compile("|".join(re.escape(k) for k in DARK_TO_LIGHT), re.IGNORECASE)
 
@@ -36,7 +48,9 @@ def to_light(svg: str) -> str:
 
 if __name__ == "__main__":
     assets = pathlib.Path(__file__).resolve().parent.parent / "assets"
+    same_in_both = {"website-button-dark.svg"}  # white-on-gradient pill reads on either background
     for dark in sorted(assets.glob("*-dark.svg")):
         light = dark.with_name(dark.name.replace("-dark.svg", "-light.svg"))
-        light.write_text(to_light(dark.read_text()))
+        text = dark.read_text()
+        light.write_text(text if dark.name in same_in_both else to_light(text))
         print(f"{dark.name} -> {light.name}")
