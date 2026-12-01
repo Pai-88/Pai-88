@@ -16,8 +16,9 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 PHONE = "--phone" in sys.argv
-W, H = (600, 720) if PHONE else (1200, 380)
-BASE = 292          # baseline of the signal line
+W, H = (600, 720) if PHONE else (1200, 560)
+BASE = 292 if PHONE else 468   # baseline of the signal line
+NAME_PX = 74 if PHONE else 88
 DRAW_S = 3.6        # time to draw the line in
 TRAVEL_S = 5.6      # the pulse takes this long to travel the line
 LOOP_S = 9.0        # ...then rests until the lap restarts
@@ -147,7 +148,7 @@ def name_letters(text, x0, y):
     """One <text> per letter: fades in with the fill, hops once, then joins a soft periodic ripple."""
     global _letter_i
     out = []
-    for ch, dx in zip(text, _advances(text, 74)):
+    for ch, dx in zip(text, _advances(text, NAME_PX)):
         if ch != " ":
             i = _letter_i
             out.append(f'<text class="name ltr" x="{x0 + dx:.1f}" y="{y}" '
@@ -159,7 +160,7 @@ def name_letters(text, x0, y):
 def name_stroke(text, x0, y):
     """The outline that writes itself first, placed letter by letter to match the fill exactly."""
     return "".join(f'<text class="nameStroke" x="{x0 + dx:.1f}" y="{y}">{ch}</text>'
-                   for ch, dx in zip(text, _advances(text, 74)) if ch != " ")
+                   for ch, dx in zip(text, _advances(text, NAME_PX)) if ch != " ")
 
 # ── hero background: a 3D wireframe of the PURSUIT-1 airframe turning on a turntable ──
 def _ring(cx, cy, cz, r, n=14, plane="xy"):
@@ -332,7 +333,7 @@ def showcase(ox, oy, sc):
     return "".join(out)
 
 
-LURK = showcase(478, 420, 0.82) if PHONE else showcase(760, 122, 0.95)
+LURK = showcase(478, 420, 0.82) if PHONE else showcase(960, 190, 1.45)
 
 def at(frac):  # absolute animation-delay so a looping effect fires as the pulse passes
     return START + frac * TRAVEL_S
@@ -350,10 +351,10 @@ MOTES = "".join(
     f'  <circle class="mote" cx="{_r.uniform(.04, .96) * W:.0f}" cy="{_r.uniform(.35, .98) * H:.0f}" r="{_r.uniform(1, 2.4):.1f}" '
     f'fill="{_r.choice([ACCENT_G, ACCENT_T, ACCENT_V])}" style="--o:{_r.uniform(.18, .4):.2f};animation-duration:{_r.uniform(16, 28):.1f}s;animation-delay:{-_r.uniform(0, 28):.1f}s"/>\n'
     for _ in range(7))
-NX0, NX1, NSHIFT = (26, 400, 80) if PHONE else (54, 600, 120)
-_clip = '<text x="{x}" y="{y}" font-family="{f}" font-size="74" font-weight="700" letter-spacing="1">{t}</text>'
-NAME_CLIP = ("".join(_clip.format(x=26, y=y, f=SERIF, t=t) for t, y in [("Paing", 132), ("Hein Htet", 214)]) if PHONE
-             else _clip.format(x=54, y=146, f=SERIF, t="Paing Hein Htet"))
+NX0, NX1, NSHIFT = (26, 400, 80) if PHONE else (52, 720, 120)
+_clip = '<text x="{x}" y="{y}" font-family="{f}" font-size="{s}" font-weight="700" letter-spacing="1">{t}</text>'
+NAME_CLIP = ("".join(_clip.format(x=26, y=y, f=SERIF, t=t, s=NAME_PX) for t, y in [("Paing", 132), ("Hein Htet", 214)]) if PHONE
+             else _clip.format(x=52, y=158, f=SERIF, t="Paing Hein Htet", s=NAME_PX))
 add = parts.append
 
 add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Paing Hein Htet, biomedical engineer: sense, build, learn, measure">
@@ -361,7 +362,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#11161f"/></linearGradient>
     <radialGradient id="auraG" cx="0.08" cy="0.05" r="0.6"><stop offset="0" stop-color="#10b981" stop-opacity="0.16"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
     <radialGradient id="auraV" cx="0.95" cy="0.95" r="0.6"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.2"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="name" gradientUnits="userSpaceOnUse" x1="{NX0}" y1="0" x2="{NX1}" y2="0" spreadMethod="reflect"><animateTransform attributeName="gradientTransform" type="translate" values="0 0; {NSHIFT} 0; 0 0" dur="24s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.55" stop-color="#e6edf3"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
+    <linearGradient id="name" gradientUnits="userSpaceOnUse" x1="{NX0}" y1="0" x2="{NX1}" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.55" stop-color="#e6edf3"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
     <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="1130" y2="0">
       <stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.5" stop-color="{ACCENT_T}"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
     <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="96" y2="0"><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
@@ -373,12 +374,13 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .frame {{ fill: none; stroke: #30363d; }}
       .rise {{ opacity: 0; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) forwards; }}
       .eyebrow {{ font: 600 16px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
-      .name {{ font: 700 74px {SERIF}; fill: url(#name); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%;
+      .name {{ font: 700 {NAME_PX}px {SERIF}; fill: url(#name); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%;
                animation: fadeTo 1.1s ease-out forwards, hop .9s cubic-bezier(.3,1.6,.5,1) both, ripple 14s ease-in-out infinite; }}
-      .nameStroke {{ font: 700 74px {SERIF}; fill: none; stroke: url(#name); stroke-width: 1.1;
+      .nameStroke {{ font: 700 {NAME_PX}px {SERIF}; fill: none; stroke: url(#name); stroke-width: 1.1;
                      stroke-dasharray: 520; stroke-dashoffset: 520;
                      animation: draw 2.5s cubic-bezier(.45,.05,.25,1) .2s forwards, strokeOut .6s ease-out 2.2s forwards; }}
       .tag {{ font: italic 400 26px {SERIF}; fill: #9198a1; }}
+      .tagL {{ font-size: 30px; }}
       .credV {{ font: 700 23px {SERIF}; fill: #e6edf3; }}
       .pCredL {{ font: 500 15px {SANS}; letter-spacing: 2px; fill: #7d8590; }}
       .credL {{ font: 500 13.5px {SANS}; letter-spacing: 2.5px; fill: #7d8590; }}
@@ -386,7 +388,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .spark {{ fill: #e6edf3; opacity: 0; animation: spark {LOOP_S}s cubic-bezier(.2,.7,.3,1) infinite; }}
       .beatRing {{ fill: none; stroke: {ACCENT_G}; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring {LOOP_S}s ease-out infinite; }}
       .mote {{ opacity: 0; animation: mote linear infinite; }}
-      .lurk {{ opacity: 0; animation: fadeTo 3s ease-out 1.2s forwards; }}
+      .lurk {{ opacity: 1; }}
       .sceneCap {{ font: 600 11px {SANS}; letter-spacing: 2.5px; fill: #7d8590; text-transform: uppercase; }}
       .sk {{ fill: none; stroke: {ACCENT_T}; stroke-opacity: .34; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }}
       .sk.acc {{ stroke: {ACCENT_V}; stroke-opacity: .55; }}
@@ -508,23 +510,23 @@ else:
         <line x1="56" y1="66" x2="96" y2="66" stroke="url(#rule)" stroke-width="1.5"/>
         <text class="eyebrow" x="110" y="70">BIOMEDICAL ENGINEERING · UCL</text>
       </g>
-      {name_stroke("Paing Hein Htet", 54, 146)}
-      {name_letters("Paing Hein Htet", 54, 146)}
+      {name_stroke("Paing Hein Htet", 52, 158)}
+      {name_letters("Paing Hein Htet", 52, 158)}
       <g clip-path="url(#nameClip)"><rect class="glint" x="0" y="70" width="120" height="90" fill="url(#shine)"/></g>
       <g class="rise" style="animation-delay:1.9s">
-        <text class="tag" x="57" y="190">I build the hardware that listens to the body,</text>
-        <text class="tag" x="57" y="222">and the models that make honest sense of it.</text>
+        <text class="tag tagL" x="56" y="212">I build the hardware that listens to the body,</text>
+        <text class="tag tagL" x="56" y="250">and the models that make honest sense of it.</text>
       </g>
     ''')
 
     # ── credentials, right column ──
     creds = [("Kaggle bronze", "TOP 5.4% OF 10,148 TEAMS"), ("Preprint, 2026", "DUPLICATE LEAKAGE AUDIT"), ("UCL MEng", "2025 – 2029")]
     for i, (v, l) in enumerate(creds):
-        y = 72 + i * 58
+        x0, y = 58 + i * 262, 334
         add(f'''  <g class="rise" style="animation-delay:{2.1 + i * .15:.2f}s">
-        <g transform="rotate(45 {W - 56 - 1} {y - 7})"><rect class="dot" x="{W - 56 - 4}" y="{y - 10}" width="6" height="6" style="animation-delay:{4 + i * 3:.1f}s"/></g>
-        <text class="credV" x="{W - 72}" y="{y - 2}" text-anchor="end">{v}</text>
-        <text class="credL" x="{W - 72}" y="{y + 18}" text-anchor="end">{l}</text>
+        <g transform="rotate(45 {x0 + 3} {y - 7})"><rect class="dot" x="{x0}" y="{y - 10}" width="6" height="6" style="animation-delay:{4 + i * 3:.1f}s"/></g>
+        <text class="credV" x="{x0 + 16}" y="{y - 2}">{v}</text>
+        <text class="credL" x="{x0 + 16}" y="{y + 18}">{l}</text>
       </g>
     ''')
 
@@ -598,12 +600,12 @@ else:
     for num, label, x0, x1, key in stages:
         cx = (x0 + x1) / 2
         add(f'''  <g class="rise" style="animation-delay:{.5 + DRAW_S * F[key]:.2f}s">
-        <text class="num" x="{cx - 4:.0f}" y="356" text-anchor="end">{num}</text>
-        <text class="stage stageFire" x="{cx + 4:.0f}" y="356" style="animation-delay:{at(F[key]):.2f}s">{label}</text>
+        <text class="num" x="{cx - 4:.0f}" y="{BASE + 64}" text-anchor="end">{num}</text>
+        <text class="stage stageFire" x="{cx + 4:.0f}" y="{BASE + 64}" style="animation-delay:{at(F[key]):.2f}s">{label}</text>
       </g>
     ''')
     for x in (310, 560, 850):
-        add(f'  <line class="tick rise" x1="{x}" y1="344" x2="{x}" y2="360" style="animation-delay:{.5 + DRAW_S * p.frac_at_x(x):.2f}s"/>\n')
+        add(f'  <line class="tick rise" x1="{x}" y1="{BASE + 52}" x2="{x}" y2="{BASE + 68}" style="animation-delay:{.5 + DRAW_S * p.frac_at_x(x):.2f}s"/>\n')
 
 add("</svg>\n")
 
