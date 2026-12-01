@@ -1,11 +1,11 @@
+<p align="center">
+  <a href="https://paingheinhtet.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/main/assets/website-button-dark.svg"><img src="https://raw.githubusercontent.com/Pai-88/pai-88/main/assets/website-button-light.svg" width="420" alt="Visit my website: paingheinhtet.com"></picture></a>
+</p>
+
 <a href="https://paingheinhtet.com"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/main/assets/banner-phone-dark.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/main/assets/banner-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/main/assets/banner-dark.svg"><img src="https://raw.githubusercontent.com/Pai-88/pai-88/main/assets/banner-light.svg" width="100%" alt="Paing Hein Htet, biomedical engineer. One signal travels sense, build, learn, measure: a muscle signal and heartbeat, a clock and circuit trace, a neural network, and a fitted curve with an error bar."></picture></a>
 
 <p align="center">
   <a href="https://paingheinhtet.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&weight=600&size=26&duration=3200&pause=1000&color=A78BFA&center=true&vCenter=true&width=640&lines=Machine+learning+for+clinical+data;Embedded+firmware+%26+PCB+design;MEng+Biomedical+Engineering+%C2%B7+UCL"><img src="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&weight=600&size=26&duration=3200&pause=1000&color=6D28D9&center=true&vCenter=true&width=640&lines=Machine+learning+for+clinical+data;Embedded+firmware+%26+PCB+design;MEng+Biomedical+Engineering+%C2%B7+UCL" alt="Clinical ML, embedded firmware and PCB design"></picture></a>
-</p>
-
-<p align="center">
-  <a href="https://paingheinhtet.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/main/assets/website-button-dark.svg"><img src="https://raw.githubusercontent.com/Pai-88/pai-88/main/assets/website-button-light.svg" width="360" alt="Visit my website: paingheinhtet.com"></picture></a>
 </p>
 
 <p align="center">

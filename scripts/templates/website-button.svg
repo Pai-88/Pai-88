@@ -21,12 +21,12 @@
     <style>
       .halo { opacity: .45; }
       .shine { animation: run 9s cubic-bezier(.45,0,.2,1) 1.5s infinite; transform: translateX(-160px); }
-      .arrow { }
+      .arrow { animation: nudge 9s cubic-bezier(.45,0,.2,1) 1.9s infinite; }
       .label { font: 700 14px __SANS__; letter-spacing: 4px; fill: #f0f6fc; opacity: .85; }
       .url { font: italic 600 20px __SERIF__; fill: #ffffff; }
       @keyframes breathe { 0%,100% { opacity: .35 } 50% { opacity: .8 } }
       @keyframes run { 0% { transform: translateX(-160px) } 18%,100% { transform: translateX(520px) } }
-      @keyframes nudge { 0%,100% { transform: translateX(0) } 50% { transform: translateX(6px) } }
+      @keyframes nudge { 0%, 9%, 100% { transform: translateX(0) } 4.5% { transform: translateX(7px) } }
       @media (prefers-reduced-motion: reduce) { * { animation: none !important } .shine { opacity: 0 } }
     </style>
   </defs>
