@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a7ea4,100:1e3a5f&height=180&section=header&text=Paing%20Hein%20Htet&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=36" width="100%" alt="Paing Hein Htet">
+<img src="assets/banner.svg" width="100%" alt="Paing Hein Htet: clinical machine learning, embedded firmware and PCB design">
 
 <p align="center">
   <a href="https://github.com/Pai-88"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=900&color=0A7EA4&center=true&vCenter=true&width=560&lines=Clinical+machine+learning;PCB+design+%26+embedded+firmware;ESP32-S3+%C2%B7+RP2040+%C2%B7+KiCad;Honest+baselines%2C+measured+results" alt="Typing intro"></a>
