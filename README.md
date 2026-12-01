@@ -1,4 +1,8 @@
-<h1 align="center">Paing Hein Htet</h1>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a7ea4,100:1e3a5f&height=180&section=header&text=Paing%20Hein%20Htet&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=36" width="100%" alt="Paing Hein Htet">
+
+<p align="center">
+  <a href="https://github.com/Pai-88"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=900&color=0A7EA4&center=true&vCenter=true&width=560&lines=Clinical+machine+learning;PCB+design+%26+embedded+firmware;ESP32-S3+%C2%B7+RP2040+%C2%B7+KiCad;Honest+baselines%2C+measured+results" alt="Typing intro"></a>
+</p>
 
 <p align="center">
   MEng Biomedical Engineering at <b>UCL</b> (2025–2029)<br>
@@ -50,6 +54,15 @@ The 710 records in a public benchmark turn out to be only 383 distinct photograp
 ![ESP32-S3](https://img.shields.io/badge/ESP32--S3-e7352c?style=flat-square&logo=espressif&logoColor=white)
 ![RP2040](https://img.shields.io/badge/RP2040-c51a4a?style=flat-square&logo=raspberrypi&logoColor=white)
 
+## 🐍 Contributions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake.svg" alt="Snake eating the contribution graph" width="100%">
+</picture>
+
 ## 📫 Get in touch
 
 [paingheinhtet.com](https://paingheinhtet.com) · [LinkedIn](https://www.linkedin.com/in/paing-hein-htet-3115b4373)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e3a5f,100:0a7ea4&height=100&section=footer" width="100%" alt="">
