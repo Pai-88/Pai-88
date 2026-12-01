@@ -1,0 +1,226 @@
+"""Render a black-and-gold contributions card (SVG) from the GitHub GraphQL API.
+
+Usage:
+    GITHUB_TOKEN=... python scripts/contrib_card.py --user Pai-88 --out dist/contributions.svg
+    python scripts/contrib_card.py --fake --out preview.svg   # offline preview with synthetic data
+
+Standard library only, so the workflow needs no installs.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import random
+import urllib.request
+from xml.sax.saxutils import escape
+
+API = "https://api.github.com/graphql"
+
+CAL_QUERY = """
+query($login: String!, $from: DateTime, $to: DateTime) {
+  user(login: $login) {
+    createdAt
+    contributionsCollection(from: $from, to: $to) {
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount } }
+      }
+    }
+  }
+}
+"""
+
+
+def gql(token: str, variables: dict) -> dict:
+    req = urllib.request.Request(
+        API,
+        data=json.dumps({"query": CAL_QUERY, "variables": variables}).encode(),
+        headers={"Authorization": f"bearer {token}", "User-Agent": "contrib-card"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as r:
+        payload = json.load(r)
+    if "errors" in payload:
+        raise SystemExit(f"GraphQL error: {payload['errors']}")
+    return payload["data"]["user"]
+
+
+def fetch(user: str, token: str):
+    """Return (created_year, last-year weeks, {date: count} for all time)."""
+    recent = gql(token, {"login": user})
+    created = dt.datetime.fromisoformat(recent["createdAt"].replace("Z", "+00:00"))
+    weeks = recent["contributionsCollection"]["contributionCalendar"]["weeks"]
+
+    days: dict[str, int] = {}
+    now = dt.datetime.now(dt.timezone.utc)
+    start = created
+    while start < now:
+        end = min(start + dt.timedelta(days=365), now)
+        u = gql(token, {"login": user, "from": start.isoformat(), "to": end.isoformat()})
+        for w in u["contributionsCollection"]["contributionCalendar"]["weeks"]:
+            for d in w["contributionDays"]:
+                days[d["date"]] = d["contributionCount"]
+        start = end
+    return created.year, weeks, days
+
+
+def fake():
+    random.seed(7)
+    today = dt.date.today()
+    first = today - dt.timedelta(days=today.weekday() + 1 + 52 * 7)
+    days, weeks, week = {}, [], []
+    d = first - dt.timedelta(days=700)
+    while d <= today:
+        burst = random.random() < 0.55
+        c = int(random.expovariate(0.25)) if burst else 0
+        days[d.isoformat()] = c
+        if d >= first:
+            week.append({"date": d.isoformat(), "contributionCount": c})
+            if len(week) == 7:
+                weeks.append({"contributionDays": week})
+                week = []
+        d += dt.timedelta(days=1)
+    if week:
+        weeks.append({"contributionDays": week})
+    return today.year - 2, weeks, days
+
+
+def streaks(days: dict[str, int]):
+    ordered = sorted(days.items())
+    longest = run = 0
+    for _, c in ordered:
+        run = run + 1 if c > 0 else 0
+        longest = max(longest, run)
+    # current streak may end today or yesterday (today not yet active is fine)
+    current = 0
+    idx = len(ordered) - 1
+    if idx >= 0 and ordered[idx][1] == 0:
+        idx -= 1
+    while idx >= 0 and ordered[idx][1] > 0:
+        current += 1
+        idx -= 1
+    return current, longest
+
+
+def level(c: int, cuts: list[int]) -> int:
+    if c == 0:
+        return 0
+    for i, cut in enumerate(cuts, start=1):
+        if c <= cut:
+            return i
+    return 4
+
+
+def render(created_year: int, weeks: list, days: dict[str, int]) -> str:
+    total_all = sum(days.values())
+    last_year = sum(d["contributionCount"] for w in weeks for d in w["contributionDays"])
+    current, longest = streaks(days)
+    best = max(days.values() or [0])
+
+    nonzero = sorted(c for c in days.values() if c > 0) or [1]
+    q = lambda p: nonzero[min(len(nonzero) - 1, int(p * len(nonzero)))]
+    cuts = [q(0.25), q(0.5), q(0.75)]
+    shades = ["#16130c", "#4a3a17", "#7d6125", "#b38b34", "#f1d27a"]
+
+    W, cell, gap = 1200, 14, 4
+    grid_w = len(weeks) * (cell + gap) - gap
+    gx, gy = (W - grid_w) / 2, 282
+
+    cells = []
+    for wi, w in enumerate(weeks):
+        for d in w["contributionDays"]:
+            wd = dt.date.fromisoformat(d["date"]).isoweekday() % 7
+            lv = level(d["contributionCount"], cuts)
+            x, y = gx + wi * (cell + gap), gy + wd * (cell + gap)
+            delay = 0.6 + wi * 0.025 + wd * 0.03
+            tip = f'{d["contributionCount"]} on {d["date"]}'
+            cells.append(
+                f'<rect class="c{" hot" if lv == 4 else ""}" x="{x:.0f}" y="{y:.0f}" width="{cell}" height="{cell}" rx="3" '
+                f'fill="{shades[lv]}" style="animation-delay:{delay:.2f}s"><title>{escape(tip)}</title></rect>'
+            )
+
+    def stat(x, value, label, delay):
+        return (
+            f'<g class="rise" style="animation-delay:{delay}s">'
+            f'<text class="val" x="{x}" y="226" text-anchor="middle">{value:,}</text>'
+            f'<text class="lab" x="{x}" y="250" text-anchor="middle">{label}</text></g>'
+        )
+
+    legend_x = gx + grid_w - 5 * 18 - 70
+    legend = "".join(
+        f'<rect x="{legend_x + 40 + i * 18}" y="424" width="{cell}" height="{cell}" rx="3" fill="{s}"/>' for i, s in enumerate(shades)
+    )
+    updated = dt.datetime.now(dt.timezone.utc).strftime("%d %b %Y")
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 460" width="{W}" height="460" role="img" aria-label="{total_all:,} contributions since {created_year}">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050505"/><stop offset="1" stop-color="#14110a"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a87b23"/><stop offset=".35" stop-color="#f3dc9a"/><stop offset=".5" stop-color="#fff6d8"/>
+      <stop offset=".65" stop-color="#f3dc9a"/><stop offset="1" stop-color="#a87b23"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="numClip"><text x="600" y="150" text-anchor="middle" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif" font-size="88" font-weight="700">{total_all:,}</text></clipPath>
+    <style>
+      .frame {{ fill: none; stroke: #d4af37; stroke-opacity: .35; }}
+      .eyebrow {{ font: 500 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 7px; fill: #b9a77f; }}
+      .big {{ font: 700 88px Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif; fill: url(#gold); }}
+      .since {{ font: italic 18px Didot, 'Bodoni 72', Georgia, serif; fill: #b9a77f; }}
+      .val {{ font: 600 32px Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif; fill: #f3dc9a; }}
+      .lab {{ font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 4px; fill: #8a7c5e; }}
+      .sep {{ stroke: #d4af37; stroke-opacity: .3; }}
+      .small {{ font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 2px; fill: #6f6550; }}
+      .rise {{ opacity: 0; animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }}
+      .c {{ opacity: 0; animation: pop .5s ease-out forwards; transform-box: fill-box; transform-origin: center; }}
+      .hot {{ animation: pop .5s ease-out forwards, glow 3s ease-in-out 4s infinite; }}
+      .glint {{ animation: glint 5s ease-in-out 1.5s infinite; transform: translateX(-400px); }}
+      @keyframes rise {{ from {{ opacity: 0; transform: translateY(12px) }} to {{ opacity: 1; transform: none }} }}
+      @keyframes pop {{ from {{ opacity: 0; transform: scale(.3) }} to {{ opacity: 1; transform: scale(1) }} }}
+      @keyframes glow {{ 0%,100% {{ fill: #f1d27a }} 50% {{ fill: #fff6d8 }} }}
+      @keyframes glint {{ 0% {{ transform: translateX(-400px) }} 35%,100% {{ transform: translateX(1300px) }} }}
+      @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} .rise, .c {{ opacity: 1 }} .glint {{ opacity: 0 }} }}
+    </style>
+  </defs>
+  <rect width="{W}" height="460" rx="18" fill="url(#bg)"/>
+  <rect class="frame" x="10" y="10" width="{W-20}" height="440" rx="12" stroke-width="1"/>
+  <rect class="frame" x="16" y="16" width="{W-32}" height="428" rx="9" stroke-width=".5"/>
+
+  <g class="rise" style="animation-delay:.1s"><text class="eyebrow" x="600" y="58" text-anchor="middle">TOTAL CONTRIBUTIONS</text></g>
+  <g class="rise" style="animation-delay:.3s"><text class="big" x="600" y="150" text-anchor="middle">{total_all:,}</text></g>
+  <g clip-path="url(#numClip)"><rect class="glint" x="0" y="60" width="160" height="110" fill="url(#shine)"/></g>
+  <g class="rise" style="animation-delay:.5s"><text class="since" x="600" y="180" text-anchor="middle">since {created_year}</text></g>
+
+  {stat(285, last_year, "LAST 12 MONTHS", .7)}
+  <line class="sep" x1="390" y1="200" x2="390" y2="252"/>
+  {stat(495, current, "CURRENT STREAK", .8)}
+  <line class="sep" x1="600" y1="200" x2="600" y2="252"/>
+  {stat(705, longest, "LONGEST STREAK", .9)}
+  <line class="sep" x1="810" y1="200" x2="810" y2="252"/>
+  {stat(915, best, "BEST DAY", 1.0)}
+
+  {''.join(cells)}
+
+  <text class="small" x="{gx:.0f}" y="435">UPDATED {updated.upper()}</text>
+  <text class="small" x="{legend_x:.0f}" y="435">LESS</text>
+  {legend}
+  <text class="small" x="{legend_x + 40 + 5 * 18 + 4:.0f}" y="435">MORE</text>
+</svg>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--user", default="Pai-88")
+    ap.add_argument("--out", default="dist/contributions.svg")
+    ap.add_argument("--fake", action="store_true")
+    a = ap.parse_args()
+    data = fake() if a.fake else fetch(a.user, os.environ["GITHUB_TOKEN"])
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    with open(a.out, "w") as f:
+        f.write(render(*data))
+    print(f"wrote {a.out}")
+
+
+if __name__ == "__main__":
+    main()

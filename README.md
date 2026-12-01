@@ -1,30 +1,34 @@
-<img src="assets/banner.svg" width="100%" alt="Paing Hein Htet: clinical machine learning, embedded firmware and PCB design">
+<a href="https://paingheinhtet.com"><img src="assets/banner.svg" width="100%" alt="Paing Hein Htet: clinical machine learning, embedded firmware and PCB design"></a>
 
 <p align="center">
-  <a href="https://github.com/Pai-88"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=900&color=0A7EA4&center=true&vCenter=true&width=560&lines=Clinical+machine+learning;PCB+design+%26+embedded+firmware;ESP32-S3+%C2%B7+RP2040+%C2%B7+KiCad;Honest+baselines%2C+measured+results" alt="Typing intro"></a>
+  <a href="https://paingheinhtet.com"><img src="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&weight=600&size=26&duration=3200&pause=1000&color=D4AF37&center=true&vCenter=true&width=640&lines=Machine+learning+for+clinical+data;Embedded+firmware+%26+PCB+design;MEng+Biomedical+Engineering+%C2%B7+UCL" alt="Clinical ML, embedded firmware and PCB design"></a>
 </p>
 
 <p align="center">
-  MEng Biomedical Engineering at <b>UCL</b> (2025–2029)<br>
-  Machine learning for clinical data, and the embedded hardware and firmware that collect it.
+  <a href="https://paingheinhtet.com"><img src="assets/website-button.svg" width="360" alt="Visit my website: paingheinhtet.com"></a>
 </p>
 
 <p align="center">
-  <a href="https://paingheinhtet.com"><img src="https://img.shields.io/badge/Website-paingheinhtet.com-0a7ea4?style=flat-square" alt="Website"></a>
-  <a href="https://www.linkedin.com/in/paing-hein-htet-3115b4373"><img src="https://img.shields.io/badge/LinkedIn-Connect-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://doi.org/10.5281/zenodo.22782147"><img src="https://img.shields.io/badge/Preprint-Zenodo-1682d4?style=flat-square" alt="Preprint"></a>
+  <a href="https://www.linkedin.com/in/paing-hein-htet-3115b4373"><img src="https://img.shields.io/badge/LinkedIn-0d0d0d?style=for-the-badge&logo=linkedin&logoColor=D4AF37" alt="LinkedIn"></a>
+  <a href="https://doi.org/10.5281/zenodo.22782147"><img src="https://img.shields.io/badge/Preprint-0d0d0d?style=for-the-badge&logo=zenodo&logoColor=D4AF37" alt="Preprint on Zenodo"></a></p>
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+<h2 align="center">Research</h2>
+
+<p align="center">
+  <b><i>Duplicate leakage in a public conjunctival pallor benchmark, and an honest baseline for image-based anaemia screening.</i></b><br>
+  Zenodo, 2026 · <a href="https://doi.org/10.5281/zenodo.22782147">doi.org/10.5281/zenodo.22782147</a> · Code: <a href="https://github.com/Pai-88/pallor-hb">pallor-hb</a>
 </p>
 
----
+<p align="center">
+  The 710 records in a public benchmark turn out to be only <b>383 distinct photographs</b>.<br>
+  Measuring the effect, duplicate leakage inflates reported AUROC by <b>+0.176</b>.
+</p>
 
-## 📄 Research
+<img src="assets/divider.svg" width="100%" alt="">
 
-**Duplicate leakage in a public conjunctival pallor benchmark, and an honest baseline for image-based anaemia screening.**
-*Zenodo, 2026.* [doi.org/10.5281/zenodo.22782147](https://doi.org/10.5281/zenodo.22782147) · Code: [pallor-hb](https://github.com/Pai-88/pallor-hb)
-
-The 710 records in a public benchmark turn out to be only 383 distinct photographs. Measuring the effect, duplicate leakage inflates reported AUROC by **+0.176**.
-
-## 🔧 Hardware and embedded
+<h2 align="center">Hardware and embedded</h2>
 
 | Project | What it is | Status |
 |---|---|---|
@@ -33,7 +37,7 @@ The 710 records in a public benchmark turn out to be only 383 distinct photograp
 | [**emg-robotic-hand**](https://github.com/Pai-88/emg-robotic-hand) | Surface-EMG analogue front end (own PCB) and RP2040 firmware for proportional grip control. | Board built, telemetry verified; on-body EMG not yet recorded |
 | [**gripper**](https://github.com/Pai-88/gripper) | Raspberry Pi 5 and ESP32 control software for a 4-DOF arm, with hand-tracking teleoperation and visual-servoing grasp. | Not yet run on the arm |
 
-## 🧠 Machine learning and analysis
+<h2 align="center">Machine learning and analysis</h2>
 
 | Project | What it is | Status |
 |---|---|---|
@@ -42,27 +46,66 @@ The 710 records in a public benchmark turn out to be only 383 distinct photograp
 | [**watch-sentinel**](https://github.com/Pai-88/watch-sentinel) | Illness early-warning from Apple Watch data against a personal robust baseline, with a SwiftUI HealthKit exporter. | Validated on synthetic data so far |
 | [**wave-lab-analyzer**](https://github.com/Pai-88/wave-lab-analyzer) | Real-time harmonic analyser in the browser. [Live demo](https://paingheinhtet.com/wave-lab-analyzer/live.html). | Live |
 
-## 🛠 Toolbox
+<img src="assets/divider.svg" width="100%" alt="">
 
-![Python](https://img.shields.io/badge/Python-3776ab?style=flat-square&logo=python&logoColor=white)
-![C](https://img.shields.io/badge/C-00599c?style=flat-square&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599c?style=flat-square&logo=cplusplus&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-ee4c2c?style=flat-square&logo=pytorch&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-f7931e?style=flat-square&logo=scikitlearn&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5c3ee8?style=flat-square&logo=opencv&logoColor=white)
-![KiCad](https://img.shields.io/badge/KiCad-314cb0?style=flat-square&logo=kicad&logoColor=white)
-![ESP32-S3](https://img.shields.io/badge/ESP32--S3-e7352c?style=flat-square&logo=espressif&logoColor=white)
-![RP2040](https://img.shields.io/badge/RP2040-c51a4a?style=flat-square&logo=raspberrypi&logoColor=white)
+<h2 align="center">Toolbox</h2>
 
-## 🐍 Contributions
+<p align="center"><sub>LANGUAGES</sub><br>
+  <img src="https://img.shields.io/badge/Python-0d0d0d?style=for-the-badge&logo=python&logoColor=D4AF37" alt="Python">
+  <img src="https://img.shields.io/badge/C++-0d0d0d?style=for-the-badge&logo=cplusplus&logoColor=D4AF37" alt="C++">
+  <img src="https://img.shields.io/badge/C-0d0d0d?style=for-the-badge&logo=c&logoColor=D4AF37" alt="C">
+  <img src="https://img.shields.io/badge/Swift-0d0d0d?style=for-the-badge&logo=swift&logoColor=D4AF37" alt="Swift">
+  <img src="https://img.shields.io/badge/JavaScript-0d0d0d?style=for-the-badge&logo=javascript&logoColor=D4AF37" alt="JavaScript">
+  <img src="https://img.shields.io/badge/LaTeX-0d0d0d?style=for-the-badge&logo=latex&logoColor=D4AF37" alt="LaTeX">
+</p>
+
+<p align="center"><sub>MACHINE LEARNING AND VISION</sub><br>
+  <img src="https://img.shields.io/badge/PyTorch-0d0d0d?style=for-the-badge&logo=pytorch&logoColor=D4AF37" alt="PyTorch">
+  <img src="https://img.shields.io/badge/scikit--learn-0d0d0d?style=for-the-badge&logo=scikitlearn&logoColor=D4AF37" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/OpenCV-0d0d0d?style=for-the-badge&logo=opencv&logoColor=D4AF37" alt="OpenCV">
+  <img src="https://img.shields.io/badge/MediaPipe-0d0d0d?style=for-the-badge&logo=mediapipe&logoColor=D4AF37" alt="MediaPipe">
+  <img src="https://img.shields.io/badge/ONNX_Runtime-0d0d0d?style=for-the-badge&logo=onnx&logoColor=D4AF37" alt="ONNX Runtime">
+  <img src="https://img.shields.io/badge/NumPy-0d0d0d?style=for-the-badge&logo=numpy&logoColor=D4AF37" alt="NumPy">
+  <img src="https://img.shields.io/badge/SciPy-0d0d0d?style=for-the-badge&logo=scipy&logoColor=D4AF37" alt="SciPy">
+  <img src="https://img.shields.io/badge/pandas-0d0d0d?style=for-the-badge&logo=pandas&logoColor=D4AF37" alt="pandas">
+  <img src="https://img.shields.io/badge/Matplotlib-0d0d0d?style=for-the-badge&logoColor=D4AF37" alt="Matplotlib">
+  <img src="https://img.shields.io/badge/Jupyter-0d0d0d?style=for-the-badge&logo=jupyter&logoColor=D4AF37" alt="Jupyter">
+</p>
+
+<p align="center"><sub>EMBEDDED AND HARDWARE</sub><br>
+  <img src="https://img.shields.io/badge/ESP32--S3-0d0d0d?style=for-the-badge&logo=espressif&logoColor=D4AF37" alt="ESP32-S3">
+  <img src="https://img.shields.io/badge/RP2040-0d0d0d?style=for-the-badge&logo=raspberrypi&logoColor=D4AF37" alt="RP2040">
+  <img src="https://img.shields.io/badge/Raspberry_Pi_5-0d0d0d?style=for-the-badge&logo=raspberrypi&logoColor=D4AF37" alt="Raspberry Pi 5">
+  <img src="https://img.shields.io/badge/PlatformIO-0d0d0d?style=for-the-badge&logo=platformio&logoColor=D4AF37" alt="PlatformIO">
+  <img src="https://img.shields.io/badge/Arduino-0d0d0d?style=for-the-badge&logo=arduino&logoColor=D4AF37" alt="Arduino">
+  <img src="https://img.shields.io/badge/FreeRTOS-0d0d0d?style=for-the-badge&logoColor=D4AF37" alt="FreeRTOS">
+  <img src="https://img.shields.io/badge/KiCad-0d0d0d?style=for-the-badge&logo=kicad&logoColor=D4AF37" alt="KiCad">
+  <img src="https://img.shields.io/badge/3D_Printing-0d0d0d?style=for-the-badge&logo=prusa3d&logoColor=D4AF37" alt="3D printing">
+</p>
+
+<p align="center"><sub>SOFTWARE AND DEVOPS</sub><br>
+  <img src="https://img.shields.io/badge/FastAPI-0d0d0d?style=for-the-badge&logo=fastapi&logoColor=D4AF37" alt="FastAPI">
+  <img src="https://img.shields.io/badge/SwiftUI_·_HealthKit-0d0d0d?style=for-the-badge&logo=apple&logoColor=D4AF37" alt="SwiftUI and HealthKit">
+  <img src="https://img.shields.io/badge/Docker-0d0d0d?style=for-the-badge&logo=docker&logoColor=D4AF37" alt="Docker">
+  <img src="https://img.shields.io/badge/GitHub_Actions-0d0d0d?style=for-the-badge&logo=githubactions&logoColor=D4AF37" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/pytest-0d0d0d?style=for-the-badge&logo=pytest&logoColor=D4AF37" alt="pytest">
+  <img src="https://img.shields.io/badge/Linux-0d0d0d?style=for-the-badge&logo=linux&logoColor=D4AF37" alt="Linux">
+  <img src="https://img.shields.io/badge/Git-0d0d0d?style=for-the-badge&logo=git&logoColor=D4AF37" alt="Git">
+</p>
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+<h2 align="center">Contributions</h2>
+
+<img src="https://raw.githubusercontent.com/Pai-88/pai-88/output/contributions.svg" width="100%" alt="Contribution totals, streaks and heatmap">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake.svg" alt="Snake eating the contribution graph" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake-gold-dark.svg">
+  <img src="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake-gold-light.svg" width="100%" alt="Snake eating the contribution graph">
 </picture>
 
-## 📫 Get in touch
+<img src="assets/divider.svg" width="100%" alt="">
 
-[paingheinhtet.com](https://paingheinhtet.com) · [LinkedIn](https://www.linkedin.com/in/paing-hein-htet-3115b4373)
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e3a5f,100:0a7ea4&height=100&section=footer" width="100%" alt="">
+<p align="center">
+  <a href="https://paingheinhtet.com"><img src="assets/website-button.svg" width="300" alt="Visit my website: paingheinhtet.com"></a>
+</p>

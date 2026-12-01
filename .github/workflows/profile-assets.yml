@@ -1,0 +1,52 @@
+name: Profile assets
+
+# Builds the contribution snake and the contributions card in one job, so they
+# land together on the `output` branch (two separate jobs would overwrite each other).
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/contrib_card.py
+      - .github/workflows/profile-assets.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: output-branch
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Contributions card
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/contrib_card.py --user "${{ github.repository_owner }}" --out dist/contributions.svg
+
+      - name: Gold contribution snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake-gold-dark.svg?color_snake=#f3dc9a&color_dots=#16130c,#4a3a17,#7d6125,#b38b34,#f1d27a
+            dist/github-snake-gold-light.svg?color_snake=#a87b23&color_dots=#ece6d6,#e2cf98,#cfad55,#b38b34,#7d6125
+
+      - name: Publish to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

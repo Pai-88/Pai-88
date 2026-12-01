@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 76" width="440" height="76" role="img" aria-label="Visit paingheinhtet.com">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a87b23"/>
+      <stop offset=".45" stop-color="#f3dc9a"/>
+      <stop offset=".55" stop-color="#f7e6b0"/>
+      <stop offset="1" stop-color="#b8892b"/>
+    </linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="pill"><rect x="4" y="4" width="432" height="68" rx="34"/></clipPath>
+    <filter id="halo" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <style>
+      .halo { animation: breathe 2.6s ease-in-out infinite; }
+      .shine { animation: run 3.2s ease-in-out infinite; transform: translateX(-160px); }
+      .arrow { animation: nudge 1.3s ease-in-out infinite; }
+      .label { font: 700 15px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 4px; fill: #120e05; }
+      .url { font: italic 600 19px Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif; fill: #120e05; }
+      @keyframes breathe { 0%,100% { opacity: .35 } 50% { opacity: .85 } }
+      @keyframes run { 0% { transform: translateX(-160px) } 55%,100% { transform: translateX(520px) } }
+      @keyframes nudge { 0%,100% { transform: translateX(0) } 50% { transform: translateX(6px) } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important } .shine { opacity: 0 } }
+    </style>
+  </defs>
+  <rect class="halo" x="8" y="10" width="424" height="58" rx="29" fill="#d4af37" filter="url(#halo)"/>
+  <rect x="4" y="4" width="432" height="68" rx="34" fill="url(#g)"/>
+  <g clip-path="url(#pill)"><rect class="shine" x="0" y="0" width="120" height="76" fill="url(#s)"/></g>
+  <rect x="9" y="9" width="422" height="58" rx="29" fill="none" stroke="#120e05" stroke-opacity=".25"/>
+  <text class="label" x="46" y="34">VISIT MY WEBSITE</text>
+  <text class="url" x="46" y="56">paingheinhtet.com</text>
+  <g class="arrow">
+    <circle cx="390" cy="38" r="20" fill="#120e05"/>
+    <path d="M 381 38 H 398 M 392 31 L 399 38 L 392 45" fill="none" stroke="#f3dc9a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
