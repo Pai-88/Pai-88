@@ -53,7 +53,7 @@
 
 | Project | What it is | Status |
 |---|---|---|
-| [**pursuit-drone**](https://github.com/Pai-88/pursuit-drone) | PURSUIT-1, a 92 mm quadcopter whose 4-layer PCB is its own airframe, built to follow one enrolled person. Board generated from a Python netlist, ESP32-S3 flight firmware, off-board face and body re-identification. | Built and bench-tested; not yet flown |
+| [**pursuit-drone**](https://github.com/Pai-88/pursuit-drone) | PURSUIT-1 (Quatrefoil r5): a 128 g indoor quadcopter that follows one enrolled person with the whole follow loop on board. ESP32-S3 safety computer, MaixCAM Lite vision, Betaflight flight control, custom carrier PCB; OpenFOAM CFD and CalculiX structural and thermal studies. | Designed and simulated; the earlier rev A airframe was built and bench-tested |
 | [**crank-charger**](https://github.com/Pai-88/crank-charger) | Hand-crank phone charger. A 3D-printed herringbone planetary drive printed in one job (5.35:1) spins a NEMA23 stepper as an alternator; Schottky bridges and a buck converter make USB 5 V. | Built; measured test due 25 Oct 2026 |
 | [**emg-robotic-hand**](https://github.com/Pai-88/emg-robotic-hand) | Surface-EMG analogue front end (own PCB) and RP2040 firmware for proportional grip control. | Board built, telemetry verified; on-body EMG not yet recorded |
 | [**gripper**](https://github.com/Pai-88/gripper) | Raspberry Pi 5 and ESP32 control software for a 4-DOF arm, with hand-tracking teleoperation and visual-servoing grasp. | Not yet run on the arm |

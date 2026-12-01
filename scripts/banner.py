@@ -170,25 +170,24 @@ def _ring(cx, cy, cz, r, n=14, plane="xy"):
 
 
 def _drone_model():
-    """Polylines in millimetres. z up. The board is the airframe, as on PURSUIT-1."""
+    """PURSUIT-1 Quatrefoil r5, simplified: 161 x 139 mm, four lip-ducted 2-inch props around a central body. mm, z up."""
     polys = []
-    c = 16                                            # central board half-width
-    polys.append([(-c, -c, 0), (c, -c, 0), (c, c, 0), (-c, c, 0), (-c, -c, 0)])
-    motors = [(34, 34), (-34, 34), (-34, -34), (34, -34)]
-    w = 4.5
-    for mx, my in motors:                            # arms as two parallel rails
+    bx, by, bh = 22, 26, 14                            # central body half-extents and height
+    for z in (0, bh):
+        polys.append([(-bx, -by, z), (bx, -by, z), (bx, by, z), (-bx, by, z), (-bx, -by, z)])
+    for x, y in ((-bx, -by), (bx, -by), (bx, by), (-bx, by)):
+        polys.append([(x, y, 0), (x, y, bh)])
+    motors = [(52, 42), (-52, 42), (-52, -42), (52, -42)]   # 161 x 139 overall with 28 mm duct radius
+    for mx, my in motors:
+        for z in (2, 12):                              # duct lip, bottom and top
+            polys.append(_ring(mx, my, z, 28, 20))
+        for k in range(4):                             # duct struts
+            ang = k * math.pi / 2 + math.pi / 4
+            polys.append([(mx + 28 * math.cos(ang), my + 28 * math.sin(ang), 2), (mx + 28 * math.cos(ang), my + 28 * math.sin(ang), 12)])
         ux, uy = mx / math.hypot(mx, my), my / math.hypot(mx, my)
-        nx, ny = -uy, ux
-        sx, sy = ux * c * 1.2, uy * c * 1.2
-        ex, ey = mx - ux * 8, my - uy * 8
-        polys.append([(sx + nx * w, sy + ny * w, 0), (ex + nx * w, ey + ny * w, 0)])
-        polys.append([(sx - nx * w, sy - ny * w, 0), (ex - nx * w, ey - ny * w, 0)])
-        polys.append(_ring(mx, my, 0, 8))            # motor pad
-        polys.append(_ring(mx, my, 7, 5, 10))        # motor can top
-        polys.append([(mx + 5, my, 0), (mx + 5, my, 7)])
-        polys.append([(mx - 5, my, 0), (mx - 5, my, 7)])
-        polys.append(_ring(mx, my, 10, 19, 18))      # prop disc
-    polys.append(_ring(0, 0, 0, 6, 10))              # camera / MCU
+        polys.append([(ux * 30, uy * 30, 6), (mx - ux * 28, my - uy * 28, 6)])   # arm from body to duct
+        polys.append(_ring(mx, my, 6, 5, 10))          # motor
+    polys.append(_ring(0, 18, bh, 5, 10))              # MaixCAM lens on the nose
     return motors, polys
 
 
@@ -213,13 +212,13 @@ def lurk(anchor):
             spin = (f * 2 * math.pi / frames) * 7 * (1 if k % 2 == 0 else -1)   # props turn 7x per lap, alternating
             for half in (0, math.pi):
                 a = spin + half
-                p0 = _project((mx, my, 10), yaw, elev, scale, ox, oy)
-                p1 = _project((mx + 17 * math.cos(a), my + 17 * math.sin(a), 10), yaw, elev, scale, ox, oy)
+                p0 = _project((mx, my, 8), yaw, elev, scale, ox, oy)
+                p1 = _project((mx + 24 * math.cos(a), my + 24 * math.sin(a), 8), yaw, elev, scale, ox, oy)
                 segs.append("M %.1f %.1f L %.1f %.1f" % (*p0, *p1))
         blade_d.append(" ".join(segs))
     dur = 28
     rings = []
-    for r, dash, sp in ((62, "2 9", 40), (78, "14 10", 60)):
+    for r, dash, sp in ((92, "2 9", 40), (110, "14 10", 60)):
         rx, ry = r * scale, r * scale * math.sin(elev)
         rings.append(f'<ellipse class="tt" cx="{ox}" cy="{oy + 12 * scale * math.cos(elev):.1f}" rx="{rx:.1f}" ry="{ry:.1f}" '
                      f'style="stroke-dasharray:{dash};animation-duration:{sp}s"/>')
@@ -228,15 +227,103 @@ def lurk(anchor):
     {"".join(rings)}
     <path class="wire" d="{body_d[0]}"><animate attributeName="d" dur="{dur}s" repeatCount="indefinite" values="{';'.join(body_d)}"/></path>
     <path class="blade" d="{blade_d[0]}"><animate attributeName="d" dur="{dur}s" repeatCount="indefinite" values="{';'.join(blade_d)}"/></path>
-    <ellipse class="shadow" cx="{ox}" cy="{tick_y:.1f}" rx="{50 * scale:.1f}" ry="{50 * scale * math.sin(elev):.1f}"/>
+    <ellipse class="shadow" cx="{ox}" cy="{tick_y:.1f}" rx="{84 * scale:.1f}" ry="{84 * scale * math.sin(elev):.1f}"/>
   </g>
 """
 
 
-if PHONE:
-    LURK = lurk({"drone": (478, 430, 1.55)})
-else:
-    LURK = lurk({"drone": (760, 132, 1.75)})
+
+# ── project showcase: one faint scene at a time, crossfading every 8 s ──
+SCENE_S, N_SCENES = 8.0, 6
+CYCLE = SCENE_S * N_SCENES
+
+
+def _gear_outline(r, teeth, depth, inner=False):
+    pts = []
+    for k in range(teeth * 4):
+        ang = 2 * math.pi * k / (teeth * 4)
+        rr = r + ((-depth if inner else depth) if k % 4 in (1, 2) else 0)
+        pts.append(f"{rr * math.cos(ang):.1f} {rr * math.sin(ang):.1f}")
+    return "M " + " L ".join(pts) + " Z"
+
+
+def scene_gearbox():
+    """Crank charger: ring fixed, carrier driven by the crank, sun output at 5.35x (1 + R/S with R/S = 4.35)."""
+    S, R = 20.0, 87.0
+    P = (R - S) / 2
+    Tc = 24.0                                   # carrier (hand) period
+    Ts = Tc / 5.35                              # sun (generator) period, same direction
+    Tp = Tc / (1 + R / P)                       # planet spin relative to the carrier, opposite direction
+    ring = _gear_outline(R * .9, 40, 4, inner=True) + " " + "M 92 0 A 92 92 0 1 1 91.99 -.1 Z"
+    sun = _gear_outline(S * .9, 10, 3) + " M 6 0 A 6 6 0 1 1 5.99 -.1 Z"
+    planet = _gear_outline(P * .88, 16, 3) + " M 5 0 A 5 5 0 1 1 4.99 -.1 Z"
+    planets = "".join(
+        f'<g transform="translate({(S + P) * .9 * math.cos(a):.1f} {(S + P) * .9 * math.sin(a):.1f})"><path class="sk rot rev" style="animation-duration:{Tp:.2f}s" d="{planet}"/></g>'
+        for a in (0, 2 * math.pi / 3, 4 * math.pi / 3))
+    carrier = (f'<g class="rot" style="animation-duration:{Tc}s">{planets}'
+               f'<path class="sk acc" d="M 0 0 L 0 -112 M -6 -112 H 6"/></g>')
+    return (f'<g transform="scale(1 .55)"><path class="sk" d="{ring}"/>{carrier}'
+            f'<path class="sk acc rot" style="animation-duration:{Ts:.2f}s" d="{sun}"/></g>'), "Crank charger · 5.35:1 planetary"
+
+
+def scene_emg():
+    """EMG hand: a burst of muscle activity, its envelope closing a two-finger grip in proportion."""
+    burst = "M -110 -40 " + " ".join(f"L {-110 + i * 4} {-40 + (((i * 37) % 11) - 5) * (1.6 if 8 < i < 30 else .25):.1f}" for i in range(40))
+    env = "M -110 -40 C -90 -40, -84 -66, -62 -66 C -40 -66, -36 -40, -10 -40"
+    jaw_l = "M 40 10 L 40 -30 L 58 -58 L 66 -54 L 52 -30 L 52 10 Z"
+    jaw_r = "M 120 10 L 120 -30 L 102 -58 L 94 -54 L 108 -30 L 108 10 Z"
+    return (f'<path class="sk" d="{burst}"/><path class="sk acc dashFlow" d="{env}"/>'
+            f'<path class="sk" d="M 30 10 H 130 V 30 H 30 Z M 80 30 V 60"/>'
+            f'<g class="gripL"><path class="sk" d="{jaw_l}"/></g><g class="gripR"><path class="sk" d="{jaw_r}"/></g>'
+            f'<circle class="sk acc gripBall" cx="80" cy="-50" r="11"/>'), "EMG hand · proportional grip"
+
+
+def scene_tt():
+    """TT-Scout: a rally shot in perspective, with its bounce and a speed vector carrying an error bar."""
+    table = "M -110 40 L 110 40 L 70 -20 L -70 -20 Z M 0 40 L 0 -20 M -88 9 L 88 9"
+    net = "M -88 9 L -88 -6 L 88 -6 L 88 9"
+    arc = "M -96 30 C -60 -70, -10 -60, 30 -4 C 46 -40, 70 -46, 96 -30"
+    return (f'<path class="sk" d="{table}"/><path class="sk" d="{net}"/>'
+            f'<path class="sk acc trail" d="{arc}"/><circle class="ttBall" r="4" style="offset-path: path(\'{arc}\')"/>'
+            f'<path class="sk acc" d="M 30 -4 L 58 -30 M 50 -30 H 58 V -22"/><path class="sk" d="M 64 -36 L 64 -22 M 60 -36 H 68 M 60 -22 H 68"/>'), "TT-Scout · 3D shot speed"
+
+
+def scene_pallor():
+    """PallorHb: duplicate photographs pairing up and collapsing, 710 records to 383 images."""
+    tiles = []
+    for k in range(8):
+        x, y = -104 + (k % 4) * 54, -50 + (k // 4) * 54
+        cls = "dupA" if k % 4 in (1, 3) else ""
+        tiles.append(f'<g class="{cls}" style="--dx:-54px"><rect class="sk" x="{x}" y="{y}" width="44" height="44" rx="4"/>'
+                     f'<path class="sk" d="M {x + 6} {y + 22} C {x + 14} {y + 12}, {x + 30} {y + 12}, {x + 38} {y + 22} C {x + 30} {y + 32}, {x + 14} {y + 32}, {x + 6} {y + 22} Z"/>'
+                     f'<path class="sk acc" d="M {x + 12} {y + 26} C {x + 18} {y + 31}, {x + 26} {y + 31}, {x + 32} {y + 26}"/></g>')
+    return "".join(tiles), "PallorHb · 710 → 383 photos"
+
+
+def scene_eit():
+    """EIT-16CH: 16 electrodes, an injecting pair stepping round, a conductivity image forming inside."""
+    R = 70
+    el = "".join(f'<rect class="sk" x="{R * math.cos(2 * math.pi * k / 16) - 4:.1f}" y="{R * math.sin(2 * math.pi * k / 16) - 4:.1f}" width="8" height="8" rx="2"/>' for k in range(16))
+    inj = "".join(f'<circle class="inj" cx="{R * math.cos(2 * math.pi * k / 16):.1f}" cy="{R * math.sin(2 * math.pi * k / 16):.1f}" r="5" style="animation-delay:{k * 0.4:.1f}s"/>' for k in range(16))
+    return (f'<circle class="sk" r="{R}"/>{el}{inj}'
+            f'<path class="sk acc blob" d="M -18 -10 C -14 -30, 16 -30, 22 -12 C 28 6, 8 22, -6 18 C -20 14, -22 4, -18 -10 Z"/>'), "EIT-16CH · tomography"
+
+
+def showcase(ox, oy, sc):
+    drone_svg = lurk({"drone": (ox, oy, 1.12 * sc)})
+    scenes = [(drone_svg, "PURSUIT-1 · ducted quadcopter", True)]
+    for fn in (scene_gearbox, scene_emg, scene_tt, scene_pallor, scene_eit):
+        body, cap = fn()
+        scenes.append((f'<g transform="translate({ox} {oy}) scale({sc})">{body}</g>', cap, False))
+    out = []
+    cap_y = oy + 104 * sc
+    for k, (body, cap, _) in enumerate(scenes):
+        out.append(f'  <g class="scene" style="animation-delay:{1.2 + k * SCENE_S:.1f}s">{body}'
+                   f'<text class="sceneCap" x="{ox}" y="{cap_y:.0f}" text-anchor="middle">{cap}</text></g>\n')
+    return "".join(out)
+
+
+LURK = showcase(478, 420, 0.82) if PHONE else showcase(760, 122, 0.95)
 
 def at(frac):  # absolute animation-delay so a looping effect fires as the pulse passes
     return START + frac * TRAVEL_S
@@ -291,6 +378,21 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .beatRing {{ fill: none; stroke: {ACCENT_G}; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring {LOOP_S}s ease-out infinite; }}
       .mote {{ opacity: 0; animation: mote linear infinite; }}
       .lurk {{ opacity: 0; animation: fadeTo 3s ease-out 1.2s forwards; }}
+      .scene {{ opacity: 0; animation: sceneCycle {CYCLE}s linear infinite; }}
+      .sceneCap {{ font: 600 11px {SANS}; letter-spacing: 2.5px; fill: #7d8590; text-transform: uppercase; }}
+      .sk {{ fill: none; stroke: {ACCENT_T}; stroke-opacity: .34; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }}
+      .sk.acc {{ stroke: {ACCENT_V}; stroke-opacity: .55; }}
+      .rot {{ transform-box: fill-box; transform-origin: center; animation: spin linear infinite; }}
+      .rev {{ animation-direction: reverse; }}
+      .dashFlow {{ stroke-dasharray: 5 6; animation: dashMove 1.6s linear infinite; }}
+      .gripL {{ transform-box: fill-box; transform-origin: 50% 100%; animation: gripL 4s ease-in-out infinite; }}
+      .gripR {{ transform-box: fill-box; transform-origin: 50% 100%; animation: gripR 4s ease-in-out infinite; }}
+      .gripBall {{ animation: fadePulse 4s ease-in-out infinite; }}
+      .trail {{ stroke-dasharray: 3 5; }}
+      .ttBall {{ fill: #e6edf3; opacity: .8; filter: url(#glow); animation: ttFly 2.6s cubic-bezier(.4,.1,.6,.9) infinite; }}
+      .dupA {{ animation: dupMerge 8s ease-in-out infinite; }}
+      .inj {{ fill: {ACCENT_V}; opacity: 0; animation: inj 6.4s linear infinite; }}
+      .blob {{ transform-box: fill-box; transform-origin: center; animation: blob 6.4s ease-in-out infinite; }}
       .wire {{ fill: none; stroke: {ACCENT_T}; stroke-opacity: .32; stroke-width: 1; stroke-linejoin: round; }}
       .blade {{ fill: none; stroke: {ACCENT_V}; stroke-opacity: .5; stroke-width: 1.2; stroke-linecap: round; }}
       .tt {{ fill: none; stroke: {ACCENT_V}; stroke-opacity: .22; stroke-width: 1; animation: ttSpin linear infinite; }}
@@ -330,6 +432,16 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       @keyframes comet {{ 0% {{ stroke-dashoffset: 26; opacity: 0 }} 3% {{ opacity: 1 }} {100 * TRAVEL_S / LOOP_S - 4:.1f}% {{ opacity: 1 }} {100 * TRAVEL_S / LOOP_S:.1f}% {{ stroke-dashoffset: -1000; opacity: 0 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
       @keyframes cometHalo {{ 0% {{ stroke-dashoffset: 40; opacity: 0 }} 3% {{ opacity: .4 }} {100 * TRAVEL_S / LOOP_S - 4:.1f}% {{ opacity: .4 }} {100 * TRAVEL_S / LOOP_S:.1f}% {{ stroke-dashoffset: -1000; opacity: 0 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
       @keyframes fadeTo {{ to {{ opacity: 1 }} }}
+      @keyframes sceneCycle {{ 0% {{ opacity: 0 }} 2.5% {{ opacity: 1 }} 14.5% {{ opacity: 1 }} 16.6%, 100% {{ opacity: 0 }} }}
+      @keyframes spin {{ to {{ transform: rotate(360deg) }} }}
+      @keyframes dashMove {{ to {{ stroke-dashoffset: -22 }} }}
+      @keyframes gripL {{ 0%, 15%, 100% {{ transform: rotate(-14deg) }} 45%, 70% {{ transform: rotate(6deg) }} }}
+      @keyframes gripR {{ 0%, 15%, 100% {{ transform: rotate(14deg) }} 45%, 70% {{ transform: rotate(-6deg) }} }}
+      @keyframes fadePulse {{ 0%, 30%, 100% {{ stroke-opacity: .15 }} 50%, 70% {{ stroke-opacity: .7 }} }}
+      @keyframes ttFly {{ 0% {{ offset-distance: 0%; opacity: 0 }} 6% {{ opacity: .8 }} 90% {{ opacity: .8 }} 100% {{ offset-distance: 100%; opacity: 0 }} }}
+      @keyframes dupMerge {{ 0%, 20% {{ transform: none; opacity: 1 }} 50%, 80% {{ transform: translateX(var(--dx)); opacity: .25 }} 100% {{ transform: none; opacity: 1 }} }}
+      @keyframes inj {{ 0% {{ opacity: .85 }} 6.25%, 100% {{ opacity: 0 }} }}
+      @keyframes blob {{ 0%, 100% {{ transform: scale(.7); opacity: .3 }} 50% {{ transform: scale(1.05); opacity: 1 }} }}
       @keyframes ttSpin {{ to {{ stroke-dashoffset: -400 }} }}
       @keyframes hop {{ 0% {{ transform: none }} 35% {{ transform: translateY(-9px) scale(1.04) }} 70% {{ transform: translateY(1px) }} 100% {{ transform: none }} }}
       @keyframes ripple {{ 0%, 6%, 100% {{ transform: none }} 3% {{ transform: translateY(-3px) }} }}
@@ -346,7 +458,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       @keyframes glint {{ 0% {{ transform: translateX(-300px) }} 22%,100% {{ transform: translateX(800px) }} }}
       @media (prefers-reduced-motion: reduce) {{
         * {{ animation: none !important; }}
-        .rise, .edge, .node, .via, .pt, .err, .res, .name {{ opacity: 1 }} .spark, .beatRing, .mote {{ opacity: 0 }} .lurk {{ opacity: 1 }} .band {{ opacity: .14 }} .nameStroke {{ opacity: 0 }}
+        .rise, .edge, .node, .via, .pt, .err, .res, .name {{ opacity: 1 }} .spark, .beatRing, .mote {{ opacity: 0 }} .lurk {{ opacity: 1 }} .scene {{ opacity: 0 }} .scene:first-of-type {{ opacity: 1 }} .band {{ opacity: .14 }} .nameStroke {{ opacity: 0 }}
         .sig {{ stroke-dashoffset: 0 }} .comet, .cometHalo, .edgeFire, .nodeFire, .viaFire, .resFire, .glint {{ opacity: 0 }}
       }}
     </style>
