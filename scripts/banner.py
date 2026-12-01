@@ -16,9 +16,9 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 PHONE = "--phone" in sys.argv
-W, H = (600, 720) if PHONE else (1200, 560)
-BASE = 292 if PHONE else 468   # baseline of the signal line
-NAME_PX = 74 if PHONE else 88
+W, H = (600, 720) if PHONE else (1200, 980)
+BASE = 292 if PHONE else 862   # baseline of the signal line
+NAME_PX = 74 if PHONE else 116
 DRAW_S = 1.8        # time to draw the line in
 TRAVEL_S = 5.6      # the pulse takes this long to travel the line
 LOOP_S = 9.0        # ...then rests until the lap restarts
@@ -333,7 +333,7 @@ def showcase(ox, oy, sc):
     return "".join(out)
 
 
-LURK = showcase(478, 420, 0.82) if PHONE else showcase(960, 190, 1.45)
+LURK = showcase(478, 420, 0.82) if PHONE else showcase(600, 592, 2.0)
 
 def at(frac):  # absolute animation-delay so a looping effect fires as the pulse passes
     return START + frac * TRAVEL_S
@@ -351,10 +351,10 @@ MOTES = "".join(
     f'  <circle class="mote" cx="{_r.uniform(.04, .96) * W:.0f}" cy="{_r.uniform(.35, .98) * H:.0f}" r="{_r.uniform(1, 2.4):.1f}" '
     f'fill="{_r.choice([ACCENT_G, ACCENT_T, ACCENT_V])}" style="--o:{_r.uniform(.18, .4):.2f};animation-duration:{_r.uniform(16, 28):.1f}s;animation-delay:{-_r.uniform(0, 28):.1f}s"/>\n'
     for _ in range(7))
-NX0, NX1, NSHIFT = (26, 400, 80) if PHONE else (52, 720, 120)
+NX0, NX1, NSHIFT = (26, 400, 80) if PHONE else (52, 880, 120)
 _clip = '<text x="{x}" y="{y}" font-family="{f}" font-size="{s}" font-weight="700" letter-spacing="1">{t}</text>'
 NAME_CLIP = ("".join(_clip.format(x=26, y=y, f=SERIF, t=t, s=NAME_PX) for t, y in [("Paing", 132), ("Hein Htet", 214)]) if PHONE
-             else _clip.format(x=52, y=158, f=SERIF, t="Paing Hein Htet", s=NAME_PX))
+             else _clip.format(x=50, y=200, f=SERIF, t="Paing Hein Htet", s=NAME_PX))
 add = parts.append
 
 add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Paing Hein Htet, biomedical engineer: sense, build, learn, measure">
@@ -373,23 +373,23 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
     <style>
       .frame {{ fill: none; stroke: #30363d; }}
       .rise {{ opacity: 0; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) forwards; }}
-      .eyebrow {{ font: 600 16px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
+      .eyebrow {{ font: 600 19px {SANS}; letter-spacing: 6px; fill: #7d8590; }}
       .name {{ font: 700 {NAME_PX}px {SERIF}; fill: url(#name); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%;
                animation: fadeTo .6s ease-out forwards, hop .8s cubic-bezier(.3,1.6,.5,1) both, ripple 14s ease-in-out infinite; }}
       .nameStroke {{ font: 700 {NAME_PX}px {SERIF}; fill: none; stroke: url(#name); stroke-width: 1.1;
                      stroke-dasharray: 520; stroke-dashoffset: 520;
                      animation: draw 1.1s cubic-bezier(.45,.05,.25,1) .05s forwards, strokeOut .4s ease-out 1.0s forwards; }}
       .tag {{ font: italic 400 26px {SERIF}; fill: #9198a1; }}
-      .tagL {{ font-size: 30px; }}
-      .credV {{ font: 700 23px {SERIF}; fill: #e6edf3; }}
+      .tagL {{ font-size: 37px; }}
+      .credV {{ font: 700 31px {SERIF}; fill: #e6edf3; }}
       .pCredL {{ font: 500 15px {SANS}; letter-spacing: 2px; fill: #7d8590; }}
-      .credL {{ font: 500 13.5px {SANS}; letter-spacing: 2.5px; fill: #7d8590; }}
+      .credL {{ font: 500 15.5px {SANS}; letter-spacing: 2.5px; fill: #7d8590; }}
       .dot {{ fill: {ACCENT_V}; transform-box: fill-box; transform-origin: center; animation: twinkle 9s ease-in-out infinite; }}
       .spark {{ fill: #e6edf3; opacity: 0; animation: spark {LOOP_S}s cubic-bezier(.2,.7,.3,1) infinite; }}
       .beatRing {{ fill: none; stroke: {ACCENT_G}; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring {LOOP_S}s ease-out infinite; }}
       .mote {{ opacity: 0; animation: mote linear infinite; }}
       .lurk {{ opacity: 1; }}
-      .sceneCap {{ font: 600 11px {SANS}; letter-spacing: 2.5px; fill: #7d8590; text-transform: uppercase; }}
+      .sceneCap {{ font: 600 17px {SANS}; letter-spacing: 4px; fill: #7d8590; text-transform: uppercase; }}
       .sk {{ fill: none; stroke: {ACCENT_T}; stroke-opacity: .34; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }}
       .sk.acc {{ stroke: {ACCENT_V}; stroke-opacity: .55; }}
       .rot {{ transform-box: fill-box; transform-origin: center; animation: spin linear infinite; }}
@@ -408,7 +408,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .tt {{ fill: none; stroke: {ACCENT_V}; stroke-opacity: .22; stroke-width: 1; animation: ttSpin linear infinite; }}
       .shadow {{ fill: {ACCENT_T}; opacity: .05; }}
       .ghost {{ fill: none; stroke: #21262d; stroke-width: 1; }}
-      .sig {{ fill: none; stroke: url(#line); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+      .sig {{ fill: none; stroke: url(#line); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
               stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw {DRAW_S}s cubic-bezier(.45,.05,.25,1) .5s forwards; }}
       .comet {{ fill: none; stroke: #f0f6fc; stroke-width: 2.4; stroke-linecap: round;
                 stroke-dasharray: 26 1000; stroke-dashoffset: 26; opacity: 0;
@@ -432,8 +432,8 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
                   animation: ring {LOOP_S}s ease-out infinite; }}
       .pStage {{ font: 600 17px {SANS}; letter-spacing: 3px; fill: #6e7681; }}
       .pNum {{ font: italic 400 19px {SERIF}; fill: #9198a1; }}
-      .stage {{ font: 600 15.5px {SANS}; letter-spacing: 4px; fill: #6e7681; }}
-      .num {{ font: italic 400 18px {SERIF}; fill: #9198a1; }}
+      .stage {{ font: 600 19px {SANS}; letter-spacing: 4px; fill: #6e7681; }}
+      .num {{ font: italic 400 23px {SERIF}; fill: #9198a1; }}
       .stageFire {{ animation: lit {LOOP_S}s ease-out infinite; }}
       .tick {{ stroke: #30363d; stroke-width: 1; }}
       .glint {{ animation: glint 12s cubic-bezier(.45,0,.2,1) 2s infinite; transform: translateX(-300px); }}
@@ -507,26 +507,26 @@ if PHONE:
 else:
     # ── text: editorial, left-aligned ──
     add(f'''  <g class="rise" style="animation-delay:.1s">
-        <line x1="56" y1="66" x2="96" y2="66" stroke="url(#rule)" stroke-width="1.5"/>
-        <text class="eyebrow" x="110" y="70">BIOMEDICAL ENGINEERING · UCL</text>
+        <line x1="56" y1="78" x2="104" y2="78" stroke="url(#rule)" stroke-width="2"/>
+        <text class="eyebrow" x="120" y="84">BIOMEDICAL ENGINEERING · UCL</text>
       </g>
-      {name_stroke("Paing Hein Htet", 52, 158)}
-      {name_letters("Paing Hein Htet", 52, 158)}
+      {name_stroke("Paing Hein Htet", 50, 200)}
+      {name_letters("Paing Hein Htet", 50, 200)}
       <g clip-path="url(#nameClip)"><rect class="glint" x="0" y="70" width="120" height="90" fill="url(#shine)"/></g>
       <g class="rise" style="animation-delay:.7s">
-        <text class="tag tagL" x="56" y="212">I build the hardware that listens to the body,</text>
-        <text class="tag tagL" x="56" y="250">and the models that make honest sense of it.</text>
+        <text class="tag tagL" x="56" y="262">I build the hardware that listens to the body,</text>
+        <text class="tag tagL" x="56" y="308">and the models that make honest sense of it.</text>
       </g>
     ''')
 
     # ── credentials, right column ──
     creds = [("Kaggle bronze", "TOP 5.4% OF 10,148 TEAMS"), ("Preprint, 2026", "DUPLICATE LEAKAGE AUDIT"), ("UCL MEng", "2025 – 2029")]
     for i, (v, l) in enumerate(creds):
-        x0, y = 58 + i * 262, 334
+        x0, y = 58 + i * 370, 382
         add(f'''  <g class="rise" style="animation-delay:{.85 + i * .1:.2f}s">
-        <g transform="rotate(45 {x0 + 3} {y - 7})"><rect class="dot" x="{x0}" y="{y - 10}" width="6" height="6" style="animation-delay:{4 + i * 3:.1f}s"/></g>
-        <text class="credV" x="{x0 + 16}" y="{y - 2}">{v}</text>
-        <text class="credL" x="{x0 + 16}" y="{y + 18}">{l}</text>
+        <g transform="rotate(45 {x0 + 5} {y - 10})"><rect class="dot" x="{x0}" y="{y - 15}" width="10" height="10" style="animation-delay:{4 + i * 3:.1f}s"/></g>
+        <text class="credV" x="{x0 + 24}" y="{y}">{v}</text>
+        <text class="credL" x="{x0 + 24}" y="{y + 26}">{l}</text>
       </g>
     ''')
 
