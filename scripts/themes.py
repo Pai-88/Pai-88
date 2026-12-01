@@ -38,6 +38,11 @@ DARK_TO_LIGHT = {
     "#11161f": "#f6f8fa",
     "#0e4429": "#9be9a8",  # heatmap ramp (GitHub light greens)
     "#11744f": "#40c463",
+    "#c9d1d9": "#424a53",  # secondary text
+    "#2dd4bf": "#0d9488",  # teal mid-accent
+    "#2fd0b0": "#0f9b7a",
+    "#7dd3fc": "#0284c7",
+    "#a5b4fc": "#4f46e5",
 }
 _PATTERN = re.compile("|".join(re.escape(k) for k in DARK_TO_LIGHT), re.IGNORECASE)
 

@@ -67,50 +67,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>
 
-<h2 align="center">Toolbox</h2>
-
-<p align="center"><sub>LANGUAGES</sub><br>
-  <img src="https://img.shields.io/badge/Python-0d0d0d?style=for-the-badge&logo=python&logoColor=34D399" alt="Python">
-  <img src="https://img.shields.io/badge/C++-0d0d0d?style=for-the-badge&logo=cplusplus&logoColor=34D399" alt="C++">
-  <img src="https://img.shields.io/badge/C-0d0d0d?style=for-the-badge&logo=c&logoColor=34D399" alt="C">
-  <img src="https://img.shields.io/badge/Swift-0d0d0d?style=for-the-badge&logo=swift&logoColor=34D399" alt="Swift">
-  <img src="https://img.shields.io/badge/JavaScript-0d0d0d?style=for-the-badge&logo=javascript&logoColor=34D399" alt="JavaScript">
-  <img src="https://img.shields.io/badge/LaTeX-0d0d0d?style=for-the-badge&logo=latex&logoColor=34D399" alt="LaTeX">
-</p>
-
-<p align="center"><sub>MACHINE LEARNING AND VISION</sub><br>
-  <img src="https://img.shields.io/badge/PyTorch-0d0d0d?style=for-the-badge&logo=pytorch&logoColor=34D399" alt="PyTorch">
-  <img src="https://img.shields.io/badge/scikit--learn-0d0d0d?style=for-the-badge&logo=scikitlearn&logoColor=34D399" alt="scikit-learn">
-  <img src="https://img.shields.io/badge/OpenCV-0d0d0d?style=for-the-badge&logo=opencv&logoColor=34D399" alt="OpenCV">
-  <img src="https://img.shields.io/badge/MediaPipe-0d0d0d?style=for-the-badge&logo=mediapipe&logoColor=34D399" alt="MediaPipe">
-  <img src="https://img.shields.io/badge/ONNX_Runtime-0d0d0d?style=for-the-badge&logo=onnx&logoColor=34D399" alt="ONNX Runtime">
-  <img src="https://img.shields.io/badge/NumPy-0d0d0d?style=for-the-badge&logo=numpy&logoColor=34D399" alt="NumPy">
-  <img src="https://img.shields.io/badge/SciPy-0d0d0d?style=for-the-badge&logo=scipy&logoColor=34D399" alt="SciPy">
-  <img src="https://img.shields.io/badge/pandas-0d0d0d?style=for-the-badge&logo=pandas&logoColor=34D399" alt="pandas">
-  <img src="https://img.shields.io/badge/Matplotlib-0d0d0d?style=for-the-badge&logoColor=34D399" alt="Matplotlib">
-  <img src="https://img.shields.io/badge/Jupyter-0d0d0d?style=for-the-badge&logo=jupyter&logoColor=34D399" alt="Jupyter">
-</p>
-
-<p align="center"><sub>EMBEDDED AND HARDWARE</sub><br>
-  <img src="https://img.shields.io/badge/ESP32--S3-0d0d0d?style=for-the-badge&logo=espressif&logoColor=34D399" alt="ESP32-S3">
-  <img src="https://img.shields.io/badge/RP2040-0d0d0d?style=for-the-badge&logo=raspberrypi&logoColor=34D399" alt="RP2040">
-  <img src="https://img.shields.io/badge/Raspberry_Pi_5-0d0d0d?style=for-the-badge&logo=raspberrypi&logoColor=34D399" alt="Raspberry Pi 5">
-  <img src="https://img.shields.io/badge/PlatformIO-0d0d0d?style=for-the-badge&logo=platformio&logoColor=34D399" alt="PlatformIO">
-  <img src="https://img.shields.io/badge/Arduino-0d0d0d?style=for-the-badge&logo=arduino&logoColor=34D399" alt="Arduino">
-  <img src="https://img.shields.io/badge/FreeRTOS-0d0d0d?style=for-the-badge&logoColor=34D399" alt="FreeRTOS">
-  <img src="https://img.shields.io/badge/KiCad-0d0d0d?style=for-the-badge&logo=kicad&logoColor=34D399" alt="KiCad">
-  <img src="https://img.shields.io/badge/3D_Printing-0d0d0d?style=for-the-badge&logo=prusa3d&logoColor=34D399" alt="3D printing">
-</p>
-
-<p align="center"><sub>SOFTWARE AND DEVOPS</sub><br>
-  <img src="https://img.shields.io/badge/FastAPI-0d0d0d?style=for-the-badge&logo=fastapi&logoColor=34D399" alt="FastAPI">
-  <img src="https://img.shields.io/badge/SwiftUI_·_HealthKit-0d0d0d?style=for-the-badge&logo=apple&logoColor=34D399" alt="SwiftUI and HealthKit">
-  <img src="https://img.shields.io/badge/Docker-0d0d0d?style=for-the-badge&logo=docker&logoColor=34D399" alt="Docker">
-  <img src="https://img.shields.io/badge/GitHub_Actions-0d0d0d?style=for-the-badge&logo=githubactions&logoColor=34D399" alt="GitHub Actions">
-  <img src="https://img.shields.io/badge/pytest-0d0d0d?style=for-the-badge&logo=pytest&logoColor=34D399" alt="pytest">
-  <img src="https://img.shields.io/badge/Linux-0d0d0d?style=for-the-badge&logo=linux&logoColor=34D399" alt="Linux">
-  <img src="https://img.shields.io/badge/Git-0d0d0d?style=for-the-badge&logo=git&logoColor=34D399" alt="Git">
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" width="100%" alt="Skills. Mechanical and 3D design: Fusion 360, SolidWorks, Blender, 3D printing. Electronics and PCB: KiCad, SKiDL, LTspice, ngspice, SMD soldering. Embedded firmware: C++, ESP32-S3, RP2040, PlatformIO, FreeRTOS. Machine learning and vision: PyTorch, scikit-learn, OpenCV, ONNX Runtime, CoreML, MediaPipe. Biomedical signals and lab: EMG, PPG, impedance; aseptic technique, cell passaging, Instron tensile testing. Evaluation: bootstrap CIs, DeLong, calibration, Bland-Altman, grouped CV. Languages: Python, C, C++, Swift, JavaScript, MATLAB, SQL."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>
 

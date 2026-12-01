@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 672" width="1200" height="672" role="img" aria-label="Skills: mechanical and 3D design, electronics and PCB, embedded firmware, machine learning and vision, biomedical signals and lab, evaluation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f8fa"/></linearGradient>
+    <radialGradient id="auraG" cx="0.05" cy="0.0" r="0.55"><stop offset="0" stop-color="#10b981" stop-opacity="0.12"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+    <radialGradient id="auraV" cx="0.98" cy="1" r="0.6"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.15"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="0.5" stop-color="#1f2328"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1117" stop-opacity="0"/><stop offset="0.5" stop-color="#0d1117" stop-opacity="0.9"/><stop offset="1" stop-color="#0d1117" stop-opacity="0"/></linearGradient>
+    <style>
+      .frame { fill: none; stroke: #d0d7de; }
+      .eyebrow { font: 600 12px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 5px; fill: #656d76; }
+      .head { font: 700 30px Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif; fill: url(#title); }
+      .tile { fill: #eff2f5; stroke: #d0d7de; }
+      .tTitle { font: 700 20px Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif; fill: #1f2328; }
+      .tDesc { font: 400 13.5px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #59636e; }
+      .tTools { font: 500 12.5px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #424a53; letter-spacing: .2px; }
+      .rule { stroke: #d0d7de; stroke-width: 1; }
+      .langL { font: 600 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 4px; fill: #656d76; }
+      .langV { font: 500 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #424a53; letter-spacing: .5px; }
+      .rise { opacity: 0; animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+      .icon { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+               stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 1.4s ease-out forwards; }
+      .node { opacity: 0; animation: fade .4s ease-out forwards; }
+      .accent { stroke-width: 2; stroke-linecap: round; }
+      .sheen { opacity: 0; animation: sheen 6s ease-in-out infinite; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+      @keyframes draw { to { stroke-dashoffset: 0 } }
+      @keyframes fade { to { opacity: 1 } }
+      @keyframes sheen { 0% { opacity: 0; transform: translateX(0) } 8% { opacity: .8 } 22% { opacity: 0; transform: translateX(300px) } 100% { opacity: 0; transform: translateX(300px) } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important } .rise, .node { opacity: 1 } .icon { stroke-dashoffset: 0 } .sheen { opacity: 0 } }
+    </style>
+  </defs>
+  <rect width="1200" height="672" rx="12" fill="url(#bg)"/>
+  <rect width="1200" height="672" rx="12" fill="url(#auraG)"/>
+  <rect width="1200" height="672" rx="12" fill="url(#auraV)"/>
+  <rect class="frame" x=".5" y=".5" width="1199" height="671" rx="12"/>
+
+  <g class="rise" style="animation-delay:.05s"><text class="eyebrow" x="48" y="52">SKILLS</text></g>
+  <g class="rise" style="animation-delay:.15s"><text class="head" x="48" y="84">From the body to a result you can trust</text></g>
+  <g class="rise" style="animation-delay:0.30s">
+    <rect class="tile" x="48" y="128" width="352" height="214" rx="10"/>
+    <line class="accent" x1="72" y1="128.5" x2="132" y2="128.5" stroke="#059669"/>
+    <g transform="translate(72 154) scale(1.25)"><path class="icon" d="M12 2.5 L20.5 7.25 L20.5 16.75 L12 21.5 L3.5 16.75 L3.5 7.25 Z M3.5 7.25 L12 12 L20.5 7.25 M12 12 L12 21.5" stroke="#059669" style="animation-delay:0.50s"/></g>
+    
+    <text class="tTitle" x="72" y="216">Mechanical and 3D design</text><text class="tDesc" x="72" y="243">Printed gearboxes, cycloidal joints, robot</text><text class="tDesc" x="72" y="262">arms, enclosures and airframes.</text><line class="rule" x1="72" y1="280" x2="376" y2="280"/><text class="tTools" x="72" y="304">Fusion 360 · SolidWorks · Blender</text><text class="tTools" x="72" y="323">3D printing on a Bambu P1S</text>
+  </g>
+  <g class="rise" style="animation-delay:0.39s">
+    <rect class="tile" x="424" y="128" width="352" height="214" rx="10"/>
+    <line class="accent" x1="448" y1="128.5" x2="508" y2="128.5" stroke="#0f9b7a"/>
+    <g transform="translate(448 154) scale(1.25)"><path class="icon" d="M7 7 H17 V17 H7 Z M10 10 H14 V14 H10 Z M9 7 V3.5 M12 7 V3.5 M15 7 V3.5 M9 17 V20.5 M12 17 V20.5 M15 17 V20.5 M7 9 H3.5 M7 12 H3.5 M7 15 H3.5 M17 9 H20.5 M17 12 H20.5 M17 15 H20.5" stroke="#0f9b7a" style="animation-delay:0.59s"/></g>
+    
+    <text class="tTitle" x="448" y="216">Electronics and PCB</text><text class="tDesc" x="448" y="243">2- and 4-layer boards, analogue front ends</text><text class="tDesc" x="448" y="262">and power stages.</text><line class="rule" x1="448" y1="280" x2="752" y2="280"/><text class="tTools" x="448" y="304">KiCad · SKiDL · LTspice · ngspice</text><text class="tTools" x="448" y="323">SMD soldering</text>
+  </g>
+  <g class="rise" style="animation-delay:0.48s">
+    <rect class="tile" x="800" y="128" width="352" height="214" rx="10"/>
+    <line class="accent" x1="824" y1="128.5" x2="884" y2="128.5" stroke="#0d9488"/>
+    <g transform="translate(824 154) scale(1.25)"><path class="icon" d="M8 7 L3 12 L8 17 M16 7 L21 12 L16 17 M14 4.5 L10 19.5" stroke="#0d9488" style="animation-delay:0.68s"/></g>
+    
+    <text class="tTitle" x="824" y="216">Embedded firmware</text><text class="tDesc" x="824" y="243">Flight control, sensing and motor control on</text><text class="tDesc" x="824" y="262">microcontrollers.</text><line class="rule" x1="824" y1="280" x2="1128" y2="280"/><text class="tTools" x="824" y="304">C++ · ESP32-S3 · RP2040 · PlatformIO</text><text class="tTools" x="824" y="323">FreeRTOS</text>
+  </g>
+  <g class="rise" style="animation-delay:0.57s">
+    <rect class="tile" x="48" y="366" width="352" height="214" rx="10"/>
+    <line class="accent" x1="72" y1="366.5" x2="132" y2="366.5" stroke="#0284c7"/>
+    <g transform="translate(72 392) scale(1.25)"><path class="icon" d="M4 7 L12 4.5 M4 7 L12 12 M4 7 L12 19.5 M4 17 L12 4.5 M4 17 L12 12 M4 17 L12 19.5 M12 4.5 L20 12 M12 12 L20 12 M12 19.5 L20 12" stroke="#0284c7" style="animation-delay:0.77s"/></g>
+    <circle class="node" cx="77.0" cy="400.8" r="2.3" fill="#0284c7" style="animation-delay:1.47s"/><circle class="node" cx="77.0" cy="413.2" r="2.3" fill="#0284c7" style="animation-delay:1.47s"/><circle class="node" cx="87.0" cy="397.6" r="2.3" fill="#0284c7" style="animation-delay:1.47s"/><circle class="node" cx="87.0" cy="407.0" r="2.3" fill="#0284c7" style="animation-delay:1.47s"/><circle class="node" cx="87.0" cy="416.4" r="2.3" fill="#0284c7" style="animation-delay:1.47s"/><circle class="node" cx="97.0" cy="407.0" r="2.3" fill="#0284c7" style="animation-delay:1.47s"/>
+    <text class="tTitle" x="72" y="454">Machine learning and vision</text><text class="tDesc" x="72" y="481">Detection, tracking, uncertainty and</text><text class="tDesc" x="72" y="500">out-of-distribution checks, RL.</text><line class="rule" x1="72" y1="518" x2="376" y2="518"/><text class="tTools" x="72" y="542">PyTorch · scikit-learn · OpenCV · ONNX Runtime</text><text class="tTools" x="72" y="561">CoreML · MediaPipe</text>
+  </g>
+  <g class="rise" style="animation-delay:0.66s">
+    <rect class="tile" x="424" y="366" width="352" height="214" rx="10"/>
+    <line class="accent" x1="448" y1="366.5" x2="508" y2="366.5" stroke="#4f46e5"/>
+    <g transform="translate(448 392) scale(1.25)"><path class="icon" d="M2 12.5 H6.5 L8.5 8 L11.5 18 L14.5 5.5 L16.5 12.5 H22" stroke="#4f46e5" style="animation-delay:0.86s"/></g>
+    
+    <text class="tTitle" x="448" y="454">Biomedical signals and lab</text><text class="tDesc" x="448" y="481">EMG, PPG and impedance signals, plus bench</text><text class="tDesc" x="448" y="500">and wet-lab work.</text><line class="rule" x1="448" y1="518" x2="752" y2="518"/><text class="tTools" x="448" y="542">Aseptic technique · cell passaging</text><text class="tTools" x="448" y="561">Instron tensile testing</text>
+  </g>
+  <g class="rise" style="animation-delay:0.75s">
+    <rect class="tile" x="800" y="366" width="352" height="214" rx="10"/>
+    <line class="accent" x1="824" y1="366.5" x2="884" y2="366.5" stroke="#7c3aed"/>
+    <g transform="translate(824 392) scale(1.25)"><path class="icon" d="M12 3.5 V20.5 M8.5 3.5 H15.5 M8.5 20.5 H15.5 M3 12 H6 M18 12 H21" stroke="#7c3aed" style="animation-delay:0.95s"/></g>
+    <circle class="node" cx="839.0" cy="407.0" r="2.3" fill="#7c3aed" style="animation-delay:1.65s"/>
+    <text class="tTitle" x="824" y="454">Evaluation you can trust</text><text class="tDesc" x="824" y="481">Every number reported with its uncertainty,</text><text class="tDesc" x="824" y="500">and no leakage.</text><line class="rule" x1="824" y1="518" x2="1128" y2="518"/><text class="tTools" x="824" y="542">Bootstrap CIs · DeLong · calibration</text><text class="tTools" x="824" y="561">Bland–Altman · grouped CV</text>
+  </g>
+  <g class="rise" style="animation-delay:.95s">
+    <text class="langL" x="48" y="632">LANGUAGES</text>
+    <text class="langV" x="180" y="632">Python · C · C++ · Swift · JavaScript · MATLAB · SQL</text>
+  </g>
+</svg>

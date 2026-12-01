@@ -5,7 +5,7 @@
     <radialGradient id="auraV" cx="0.95" cy="0.95" r="0.6"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.2"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
     <linearGradient id="name" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="0.55" stop-color="#1f2328"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
     <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="1130" y2="0">
-      <stop offset="0" stop-color="#059669"/><stop offset="0.5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+      <stop offset="0" stop-color="#059669"/><stop offset="0.5" stop-color="#0d9488"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
     <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="96" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1117" stop-opacity="0"/><stop offset="0.5" stop-color="#0d1117" stop-opacity="0.6"/><stop offset="1" stop-color="#0d1117" stop-opacity="0"/></linearGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -26,14 +26,14 @@
       .comet { fill: none; stroke: #1f2328; stroke-width: 2.4; stroke-linecap: round; filter: url(#glow);
                 stroke-dasharray: 26 1000; stroke-dashoffset: 26; opacity: 0;
                 animation: comet 5.2s linear 4.0s infinite; }
-      .cometHalo { fill: none; stroke: #2dd4bf; stroke-width: 8; stroke-linecap: round; filter: url(#bloom);
+      .cometHalo { fill: none; stroke: #0d9488; stroke-width: 8; stroke-linecap: round; filter: url(#bloom);
                     stroke-dasharray: 40 1000; stroke-dashoffset: 40; opacity: 0;
                     animation: cometHalo 5.2s linear 4.0s infinite; }
       .edge { stroke: #d0d7de; stroke-width: 1; opacity: 0; animation: fadeTo .6s ease-out forwards; }
-      .edgeFire { stroke: #2dd4bf; stroke-width: 1.2; opacity: 0; animation: fire 5.2s ease-out infinite; }
+      .edgeFire { stroke: #0d9488; stroke-width: 1.2; opacity: 0; animation: fire 5.2s ease-out infinite; }
       .node { fill: #ffffff; stroke: #8c959f; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center;
                animation: pop .5s cubic-bezier(.2,.8,.2,1.4) forwards; }
-      .nodeFire { fill: #2dd4bf; opacity: 0; filter: url(#glow); animation: fire 5.2s ease-out infinite; }
+      .nodeFire { fill: #0d9488; opacity: 0; filter: url(#glow); animation: fire 5.2s ease-out infinite; }
       .via { fill: #ffffff; stroke: #059669; stroke-width: 1.4; opacity: 0; animation: fadeTo .5s ease-out forwards; }
       .viaFire { fill: #059669; opacity: 0; filter: url(#glow); animation: fire 5.2s ease-out infinite; }
       .band { fill: #7c3aed; opacity: 0; animation: fadeBand 1.2s ease-out forwards; }
