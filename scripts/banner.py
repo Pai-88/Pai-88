@@ -12,11 +12,14 @@ from __future__ import annotations
 
 import math
 import pathlib
+import sys
 
-W, H = 1200, 380
+PHONE = "--phone" in sys.argv
+W, H = (600, 720) if PHONE else (1200, 380)
 BASE = 292          # baseline of the signal line
 DRAW_S = 3.6        # time to draw the line in
-LOOP_S = 5.2        # one pulse lap
+TRAVEL_S = 5.6      # the pulse takes this long to travel the line
+LOOP_S = 9.0        # ...then rests until the lap restarts
 START = DRAW_S + 0.4
 ACCENT_G, ACCENT_T, ACCENT_V = "#34d399", "#2dd4bf", "#a78bfa"
 
@@ -124,7 +127,7 @@ F = {
 
 
 def at(frac):  # absolute animation-delay so a looping effect fires as the pulse passes
-    return START + frac * LOOP_S
+    return START + frac * TRAVEL_S
 
 
 # ── SVG ─────────────────────────────────────────────────────────────────────────
@@ -133,6 +136,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fonts import SERIF, SANS, embed  # noqa: E402
 
 parts: list[str] = []
+_clip = '<text x="{x}" y="{y}" font-family="{f}" font-size="74" font-weight="700" letter-spacing="1">{t}</text>'
+NAME_CLIP = ("".join(_clip.format(x=26, y=y, f=SERIF, t=t) for t, y in [("Paing", 132), ("Hein Htet", 214)]) if PHONE
+             else _clip.format(x=54, y=146, f=SERIF, t="Paing Hein Htet"))
 add = parts.append
 
 add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Paing Hein Htet, biomedical engineer: sense, build, learn, measure">
@@ -144,10 +150,10 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
     <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="1130" y2="0">
       <stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.5" stop-color="{ACCENT_T}"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
     <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="96" y2="0"><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
-    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.6"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.4"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
-    <clipPath id="nameClip"><text x="54" y="146" font-family="{SERIF}" font-size="74" font-weight="700" letter-spacing="1">Paing Hein Htet</text></clipPath>
+    <clipPath id="nameClip">{NAME_CLIP}</clipPath>
     <style>
       .frame {{ fill: none; stroke: #30363d; }}
       .rise {{ opacity: 0; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) forwards; }}
@@ -158,6 +164,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
                      animation: draw 2.5s cubic-bezier(.45,.05,.25,1) .2s forwards, strokeOut 1s ease-out 2.7s forwards; }}
       .tag {{ font: italic 400 26px {SERIF}; fill: #9198a1; }}
       .credV {{ font: 700 23px {SERIF}; fill: #e6edf3; }}
+      .pCredL {{ font: 500 15px {SANS}; letter-spacing: 2px; fill: #7d8590; }}
       .credL {{ font: 500 13.5px {SANS}; letter-spacing: 2.5px; fill: #7d8590; }}
       .dot {{ fill: {ACCENT_V}; }}
       .ghost {{ fill: none; stroke: #21262d; stroke-width: 1; }}
@@ -183,15 +190,17 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
               animation: pop .6s cubic-bezier(.2,.8,.2,1.4) forwards, breathe 2.8s ease-in-out infinite; }}
       .resFire {{ fill: none; stroke: {ACCENT_V}; stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center;
                   animation: ring {LOOP_S}s ease-out infinite; }}
+      .pStage {{ font: 600 17px {SANS}; letter-spacing: 3px; fill: #6e7681; }}
+      .pNum {{ font: italic 400 19px {SERIF}; fill: #9198a1; }}
       .stage {{ font: 600 15.5px {SANS}; letter-spacing: 4px; fill: #6e7681; }}
       .num {{ font: italic 400 18px {SERIF}; fill: #9198a1; }}
       .stageFire {{ animation: lit {LOOP_S}s ease-out infinite; }}
       .tick {{ stroke: #30363d; stroke-width: 1; }}
-      .glint {{ animation: glint 7s ease-in-out 3.3s infinite; transform: translateX(-300px); }}
+      .glint {{ animation: glint 12s cubic-bezier(.45,0,.2,1) 3.3s infinite; transform: translateX(-300px); }}
       @keyframes rise {{ from {{ opacity: 0; transform: translateY(12px) }} to {{ opacity: 1; transform: none }} }}
       @keyframes draw {{ to {{ stroke-dashoffset: 0 }} }}
-      @keyframes comet {{ 0% {{ stroke-dashoffset: 26; opacity: 1 }} 96% {{ opacity: 1 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
-      @keyframes cometHalo {{ 0% {{ stroke-dashoffset: 40; opacity: .55 }} 96% {{ opacity: .55 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
+      @keyframes comet {{ 0% {{ stroke-dashoffset: 26; opacity: 0 }} 3% {{ opacity: 1 }} {100 * TRAVEL_S / LOOP_S - 4:.1f}% {{ opacity: 1 }} {100 * TRAVEL_S / LOOP_S:.1f}% {{ stroke-dashoffset: -1000; opacity: 0 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
+      @keyframes cometHalo {{ 0% {{ stroke-dashoffset: 40; opacity: 0 }} 3% {{ opacity: .4 }} {100 * TRAVEL_S / LOOP_S - 4:.1f}% {{ opacity: .4 }} {100 * TRAVEL_S / LOOP_S:.1f}% {{ stroke-dashoffset: -1000; opacity: 0 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
       @keyframes fadeTo {{ to {{ opacity: 1 }} }}
       @keyframes strokeOut {{ to {{ stroke-opacity: 0 }} }}
       @keyframes fadeBand {{ to {{ opacity: .14 }} }}
@@ -200,7 +209,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       @keyframes ring {{ 0% {{ opacity: .9; transform: scale(1) }} 22% {{ opacity: 0; transform: scale(3.2) }} 100% {{ opacity: 0; transform: scale(3.2) }} }}
       @keyframes breathe {{ 0%,100% {{ filter: none }} 50% {{ filter: url(#glow) }} }}
       @keyframes lit {{ 0% {{ fill: #e6edf3 }} 22% {{ fill: #6e7681 }} 100% {{ fill: #6e7681 }} }}
-      @keyframes glint {{ 0% {{ transform: translateX(-300px) }} 30%,100% {{ transform: translateX(800px) }} }}
+      @keyframes glint {{ 0% {{ transform: translateX(-300px) }} 22%,100% {{ transform: translateX(800px) }} }}
       @media (prefers-reduced-motion: reduce) {{
         * {{ animation: none !important; }}
         .rise, .edge, .node, .via, .pt, .err, .res, .name {{ opacity: 1 }} .band {{ opacity: .14 }} .nameStroke {{ opacity: 0 }}
@@ -215,32 +224,59 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
   <rect class="frame" x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" stroke-width="1"/>
 ''')
 
-# ── text: editorial, left-aligned ──
-add(f'''  <g class="rise" style="animation-delay:.1s">
-    <line x1="56" y1="66" x2="96" y2="66" stroke="url(#rule)" stroke-width="1.5"/>
-    <text class="eyebrow" x="110" y="70">BIOMEDICAL ENGINEERING · UCL</text>
-  </g>
-  <text class="nameStroke" x="54" y="146">Paing Hein Htet</text>
-  <text class="name" x="54" y="146">Paing Hein Htet</text>
-  <g clip-path="url(#nameClip)"><rect class="glint" x="0" y="70" width="120" height="90" fill="url(#shine)"/></g>
-  <g class="rise" style="animation-delay:1.9s">
-    <text class="tag" x="57" y="190">I build the hardware that listens to the body,</text>
-    <text class="tag" x="57" y="222">and the models that make honest sense of it.</text>
-  </g>
-''')
+if PHONE:
+    # ── phone: stacked text block ──
+    NAME_LINES = [("Paing", 132), ("Hein Htet", 214)]
+    add(f'''  <g class="rise" style="animation-delay:.1s">
+        <line x1="30" y1="58" x2="64" y2="58" stroke="url(#rule)" stroke-width="1.5"/>
+        <text class="eyebrow" x="76" y="63">BIOMEDICAL ENGINEERING · UCL</text>
+      </g>
+    ''' + "".join(f'  <text class="nameStroke" x="26" y="{y}">{t}</text>\n  <text class="name" x="26" y="{y}">{t}</text>\n' for t, y in NAME_LINES) + f'''  <g clip-path="url(#nameClip)"><rect class="glint" x="0" y="60" width="120" height="180" fill="url(#shine)"/></g>
+      <g class="rise" style="animation-delay:1.9s">
+        <text class="tag" x="28" y="268">I build the hardware that listens</text>
+        <text class="tag" x="28" y="302">to the body, and the models that</text>
+        <text class="tag" x="28" y="336">make honest sense of it.</text>
+      </g>
+    ''')
+    creds = [("Kaggle bronze", "TOP 5.4% OF 10,148 TEAMS"), ("Preprint, 2026", "DUPLICATE LEAKAGE AUDIT"), ("UCL MEng", "2025 – 2029")]
+    for i, (v, l) in enumerate(creds):
+        y = 398 + i * 56
+        add(f'''  <g class="rise" style="animation-delay:{2.1 + i * .15:.2f}s">
+        <rect class="dot" x="28" y="{y - 11}" width="7" height="7" transform="rotate(45 31.5 {y - 7.5})"/>
+        <text class="credV" x="48" y="{y}">{v}</text>
+        <text class="credL pCredL" x="48" y="{y + 22}">{l}</text>
+      </g>
+    ''')
 
-# ── credentials, right column ──
-creds = [("Kaggle bronze", "TOP 5.4% OF 10,148 TEAMS"), ("Preprint, 2026", "DUPLICATE LEAKAGE AUDIT"), ("UCL MEng", "2025 – 2029")]
-for i, (v, l) in enumerate(creds):
-    y = 72 + i * 58
-    add(f'''  <g class="rise" style="animation-delay:{2.1 + i * .15:.2f}s">
-    <rect class="dot" x="{W - 56 - 4}" y="{y - 10}" width="6" height="6" transform="rotate(45 {W - 56 - 1} {y - 7})"/>
-    <text class="credV" x="{W - 72}" y="{y - 2}" text-anchor="end">{v}</text>
-    <text class="credL" x="{W - 72}" y="{y + 18}" text-anchor="end">{l}</text>
-  </g>
-''')
+else:
+    # ── text: editorial, left-aligned ──
+    add(f'''  <g class="rise" style="animation-delay:.1s">
+        <line x1="56" y1="66" x2="96" y2="66" stroke="url(#rule)" stroke-width="1.5"/>
+        <text class="eyebrow" x="110" y="70">BIOMEDICAL ENGINEERING · UCL</text>
+      </g>
+      <text class="nameStroke" x="54" y="146">Paing Hein Htet</text>
+      <text class="name" x="54" y="146">Paing Hein Htet</text>
+      <g clip-path="url(#nameClip)"><rect class="glint" x="0" y="70" width="120" height="90" fill="url(#shine)"/></g>
+      <g class="rise" style="animation-delay:1.9s">
+        <text class="tag" x="57" y="190">I build the hardware that listens to the body,</text>
+        <text class="tag" x="57" y="222">and the models that make honest sense of it.</text>
+      </g>
+    ''')
+
+    # ── credentials, right column ──
+    creds = [("Kaggle bronze", "TOP 5.4% OF 10,148 TEAMS"), ("Preprint, 2026", "DUPLICATE LEAKAGE AUDIT"), ("UCL MEng", "2025 – 2029")]
+    for i, (v, l) in enumerate(creds):
+        y = 72 + i * 58
+        add(f'''  <g class="rise" style="animation-delay:{2.1 + i * .15:.2f}s">
+        <rect class="dot" x="{W - 56 - 4}" y="{y - 10}" width="6" height="6" transform="rotate(45 {W - 56 - 1} {y - 7})"/>
+        <text class="credV" x="{W - 72}" y="{y - 2}" text-anchor="end">{v}</text>
+        <text class="credL" x="{W - 72}" y="{y + 18}" text-anchor="end">{l}</text>
+      </g>
+    ''')
 
 # ── the line: faint full-length ghost, the drawn signal, then the travelling pulse ──
+LINE_S, LINE_TX, LINE_TY = (0.5, 8, 455) if PHONE else (1, 0, 0)
+add(f'  <g transform="translate({LINE_TX} {LINE_TY}) scale({LINE_S})">\n')
 add(f'  <path class="ghost" d="{p.d}"/>\n')
 
 # network edges (static) and their firing copies
@@ -286,21 +322,35 @@ add(f'''  <g class="err" style="animation-delay:{d_end:.2f}s">
   <circle class="resFire" cx="{rx}" cy="{ry}" r="5" style="animation-delay:{at(F["result"]) - .05:.2f}s"/>
 ''')
 
-# stage labels, each lighting up as the pulse arrives
-stages = [("01", "SENSE", 40, 310, "sense"), ("02", "BUILD", 310, 560, "build"),
-          ("03", "LEARN", 560, 850, "learn"), ("04", "MEASURE", 850, 1160, "measure")]
-for num, label, x0, x1, key in stages:
-    cx = (x0 + x1) / 2
-    add(f'''  <g class="rise" style="animation-delay:{.5 + DRAW_S * F[key]:.2f}s">
-    <text class="num" x="{cx - 4:.0f}" y="356" text-anchor="end">{num}</text>
-    <text class="stage stageFire" x="{cx + 4:.0f}" y="356" style="animation-delay:{at(F[key]):.2f}s">{label}</text>
+add("  </g>\n")
+if PHONE:
+    stages = [("01", "SENSE", 40, 310, "sense"), ("02", "BUILD", 310, 560, "build"),
+              ("03", "LEARN", 560, 850, "learn"), ("04", "MEASURE", 850, 1160, "measure")]
+    for num, label, x0, x1, key in stages:
+        cx = LINE_TX + LINE_S * (x0 + x1) / 2
+        add(f'''  <g class="rise" style="animation-delay:{.5 + DRAW_S * F[key]:.2f}s">
+    <text class="num pNum" x="{cx:.0f}" y="666" text-anchor="middle">{num}</text>
+    <text class="stage pStage stageFire" x="{cx:.0f}" y="690" text-anchor="middle" style="animation-delay:{at(F[key]):.2f}s">{label}</text>
   </g>
 ''')
-for x in (310, 560, 850):
-    add(f'  <line class="tick rise" x1="{x}" y1="344" x2="{x}" y2="360" style="animation-delay:{.5 + DRAW_S * p.frac_at_x(x):.2f}s"/>\n')
+    for x in (310, 560, 850):
+        add(f'  <line class="tick rise" x1="{LINE_TX + LINE_S * x:.0f}" y1="650" x2="{LINE_TX + LINE_S * x:.0f}" y2="694" style="animation-delay:{.5 + DRAW_S * p.frac_at_x(x):.2f}s"/>\n')
+else:
+    # stage labels, each lighting up as the pulse arrives
+    stages = [("01", "SENSE", 40, 310, "sense"), ("02", "BUILD", 310, 560, "build"),
+              ("03", "LEARN", 560, 850, "learn"), ("04", "MEASURE", 850, 1160, "measure")]
+    for num, label, x0, x1, key in stages:
+        cx = (x0 + x1) / 2
+        add(f'''  <g class="rise" style="animation-delay:{.5 + DRAW_S * F[key]:.2f}s">
+        <text class="num" x="{cx - 4:.0f}" y="356" text-anchor="end">{num}</text>
+        <text class="stage stageFire" x="{cx + 4:.0f}" y="356" style="animation-delay:{at(F[key]):.2f}s">{label}</text>
+      </g>
+    ''')
+    for x in (310, 560, 850):
+        add(f'  <line class="tick rise" x1="{x}" y1="344" x2="{x}" y2="360" style="animation-delay:{.5 + DRAW_S * p.frac_at_x(x):.2f}s"/>\n')
 
 add("</svg>\n")
 
-out = pathlib.Path(__file__).resolve().parent.parent / "assets" / "banner-dark.svg"
+out = pathlib.Path(__file__).resolve().parent.parent / "assets" / ("banner-phone-dark.svg" if PHONE else "banner-dark.svg")
 out.write_text(embed("".join(parts)))
 print(f"wrote {out}  ({len(''.join(parts)) // 1024} KB)")

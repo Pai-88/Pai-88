@@ -20,20 +20,26 @@ from fonts import SERIF, SANS, embed  # noqa: E402
 
 ICONS = json.loads((HERE / "icons.json").read_text())["icons"]
 
-W = 1200
-MARGIN, GAP = 40, 20
-COLS, ROWS = 3, 3
-TILE_W = (W - 2 * MARGIN - (COLS - 1) * GAP) / COLS     # 360
+PHONE = "--phone" in sys.argv     # tall single-column layout for narrow screens
+if PHONE:
+    W, MARGIN, GAP, COLS, ROWS = 600, 24, 20, 1, 9
+    CELL_H, HEAD_H, TOP, ICON = 140, 88, 196, 58
+    F_EYEBROW, F_HEAD, F_TITLE, F_LAB, F_SUB = 18, 44, 30, 21, 16
+    HI_X, HI_Y, HI_S, T_X, T_Y, SUB_DY = 26, 30, 1.5, 80, 58, 22
+    HEAD_LINES = ["From the body to a", "result you can trust"]
+else:
+    W, MARGIN, GAP, COLS, ROWS = 1200, 40, 20, 3, 3
+    CELL_H, HEAD_H, TOP, ICON = 116, 76, 132, 46
+    F_EYEBROW, F_HEAD, F_TITLE, F_LAB, F_SUB = 16, 40, 24, 16, 13
+    HI_X, HI_Y, HI_S, T_X, T_Y, SUB_DY = 22, 24, 1.15, 64, 46, 19
+    HEAD_LINES = ["From the body to a result you can trust"]
+TILE_W = (W - 2 * MARGIN - (COLS - 1) * GAP) / COLS
 PER_ROW = 3                                             # logos per row inside a tile
 CELL_W = (TILE_W - 24) / PER_ROW
-CELL_H = 116
-HEAD_H = 76
-TOP = 132
 
 ACCENTS = ["#34d399", "#2fd0b0", "#2dd4bf", "#38c8d8", "#7dd3fc", "#93a8fb", "#a5b4fc", "#a596fb", "#a78bfa"]
 INK = "#9198a1"          # resting colour of every logo and drawing
 LOOP = 24.0              # seconds for the highlight to visit every item once
-ICON = 46                # logo size inside tiles
 
 # hand-drawn line glyphs on a 24-unit grid: (path, dots)
 DRAW = {
@@ -192,12 +198,12 @@ add(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" width=
     <linearGradient id="hi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
     <style>
       .frame {{ fill: none; stroke: #30363d; }}
-      .eyebrow {{ font: 600 16px {SANS}; letter-spacing: 6px; fill: #7d8590; }}
-      .head {{ font: 700 40px {SERIF}; fill: url(#title); }}
+      .eyebrow {{ font: 600 {F_EYEBROW}px {SANS}; letter-spacing: 6px; fill: #7d8590; }}
+      .head {{ font: 700 {F_HEAD}px {SERIF}; fill: url(#title); }}
       .tile {{ fill: url(#tileG); stroke: #30363d; }}
-      .tTitle {{ font: 700 24px {SERIF}; fill: #e6edf3; }}
-      .lab {{ font: 600 16px {SANS}; fill: #c9d1d9; }}
-      .sub {{ font: 500 13px {SANS}; fill: #7d8590; }}
+      .tTitle {{ font: 700 {F_TITLE}px {SERIF}; fill: #e6edf3; }}
+      .lab {{ font: 600 {F_LAB}px {SANS}; fill: #c9d1d9; }}
+      .sub {{ font: 500 {F_SUB}px {SANS}; fill: #7d8590; }}
       .rise {{ opacity: 0; animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }}
       .head-ico path {{ fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
                         stroke-dasharray: 120; stroke-dashoffset: 120; animation: drawIn 1.4s ease-out forwards; animation-delay: inherit; }}
@@ -223,7 +229,7 @@ add(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" width=
   <rect class="frame" x=".5" y=".5" width="{W - 1}" height="{H - 1:.0f}" rx="12"/>
 
   <g class="rise" style="animation-delay:.05s"><text class="eyebrow" x="{MARGIN + 4}" y="58">SKILLS</text></g>
-  <g class="rise" style="animation-delay:.15s"><text class="head" x="{MARGIN + 2}" y="104">From the body to a result you can trust</text></g>
+  <g class="rise" style="animation-delay:.15s">{"".join(f'<text class="head" x="{MARGIN + 2}" y="{104 + k * (F_HEAD + 8)}">{t}</text>' for k, t in enumerate(HEAD_LINES))}</g>
 """)
 
 for i, (title, head, items) in enumerate(TILES):
@@ -234,7 +240,7 @@ for i, (title, head, items) in enumerate(TILES):
     acc = ACCENTS[i]
     d = .3 + i * .08
     hp, hdots = DRAW[head]
-    head_svg = (f'<g class="head-ico" transform="translate({x + 22:.1f} {y + 24}) scale(1.15)" style="animation-delay:{d + .2:.2f}s">'
+    head_svg = (f'<g class="head-ico" transform="translate({x + HI_X:.1f} {y + HI_Y}) scale({HI_S})" style="animation-delay:{d + .2:.2f}s">'
                 f'<path d="{hp}" stroke="{acc}"/>'
                 + "".join(f'<circle cx="{cx}" cy="{cy}" r="1.6" fill="{acc}"/>' for cx, cy in hdots) + "</g>")
     cells = []
@@ -250,20 +256,20 @@ for i, (title, head, items) in enumerate(TILES):
             fn = logo if kind == "logo" else drawing
             cells.append(fn(key, cx - ICON / 2, cy + 6, ICON, idelay, acc))
             main, _, sub = label.partition("|")
-            cells.append(f'<text class="lab" x="{cx:.1f}" y="{cy + 78}" text-anchor="middle">{escape(main)}</text>')
+            cells.append(f'<text class="lab" x="{cx:.1f}" y="{cy + ICON + 32}" text-anchor="middle">{escape(main)}</text>')
             if sub:
-                cells.append(f'<text class="sub" x="{cx:.1f}" y="{cy + 97}" text-anchor="middle">{escape(sub)}</text>')
+                cells.append(f'<text class="sub" x="{cx:.1f}" y="{cy + ICON + 32 + SUB_DY}" text-anchor="middle">{escape(sub)}</text>')
     add(f"""  <g class="rise" style="animation-delay:{d:.2f}s">
     <rect class="tile" x="{x:.1f}" y="{y}" width="{TILE_W:.1f}" height="{TILE_H}" rx="12"/>
     <rect x="{x + 10:.1f}" y="{y + .5}" width="{TILE_W - 20:.1f}" height="1" fill="url(#hi)"/>
     <line x1="{x + 22:.1f}" y1="{y + .5}" x2="{x + 76:.1f}" y2="{y + .5}" stroke="{acc}" stroke-width="2" stroke-linecap="round"/>
     {head_svg}
-    <text class="tTitle" x="{x + 64:.1f}" y="{y + 46}">{escape(title)}</text>
+    <text class="tTitle" x="{x + T_X:.1f}" y="{y + T_Y}">{escape(title)}</text>
     {"".join(cells)}
   </g>
 """)
 add("</svg>\n")
 
-dest = HERE.parent / "assets" / "skills-dark.svg"
+dest = HERE.parent / "assets" / ("skills-phone-dark.svg" if PHONE else "skills-dark.svg")
 dest.write_text(embed("".join(out)))
 print(f"wrote {dest} ({dest.stat().st_size // 1024} KB, {n_items} items, {W}x{H:.0f})")

@@ -12,8 +12,8 @@
       <stop offset="1" stop-color="#0d1117" stop-opacity="0"/>
     </linearGradient>
     <style>
-      .shine { animation: run 5s ease-in-out infinite; }
-      @keyframes run { 0% { transform: translateX(-200px) } 60%,100% { transform: translateX(1300px) } }
+      .shine { animation: run 11s cubic-bezier(.45,0,.2,1) infinite; opacity: .7; }
+      @keyframes run { 0% { transform: translateX(-200px) } 30%,100% { transform: translateX(1300px) } }
       @media (prefers-reduced-motion: reduce) { .shine { animation: none; opacity: 0 } }
     </style>
   </defs>
