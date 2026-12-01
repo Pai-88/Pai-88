@@ -126,6 +126,40 @@ F = {
 }
 
 
+
+# ── per-letter name layout (real glyph advances from the embedded Playfair face) ──
+def _advances(text, size, tracking=1.0):
+    from fontTools.ttLib import TTFont
+    f = TTFont(pathlib.Path(__file__).resolve().parent / "fonts" / "playfair-display-latin-700-normal.woff2")
+    cmap, hmtx, upm = f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm
+    xs, x = [], 0.0
+    for ch in text:
+        xs.append(x)
+        x += hmtx[cmap[ord(ch)]][0] * size / upm + tracking
+    return xs
+
+
+_letter_i = 0
+
+
+def name_letters(text, x0, y):
+    """One <text> per letter: fades in with the fill, hops once, then joins a soft periodic ripple."""
+    global _letter_i
+    out = []
+    for ch, dx in zip(text, _advances(text, 74)):
+        if ch != " ":
+            i = _letter_i
+            out.append(f'<text class="name ltr" x="{x0 + dx:.1f}" y="{y}" '
+                       f'style="animation-delay:2.1s, {3.0 + i * .055:.2f}s, {9 + i * .07:.2f}s">{ch}</text>')
+        _letter_i += 1
+    return "\n  ".join(out)
+
+
+def name_stroke(text, x0, y):
+    """The outline that writes itself first, placed letter by letter to match the fill exactly."""
+    return "".join(f'<text class="nameStroke" x="{x0 + dx:.1f}" y="{y}">{ch}</text>'
+                   for ch, dx in zip(text, _advances(text, 74)) if ch != " ")
+
 def at(frac):  # absolute animation-delay so a looping effect fires as the pulse passes
     return START + frac * TRAVEL_S
 
@@ -136,6 +170,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fonts import SERIF, SANS, embed  # noqa: E402
 
 parts: list[str] = []
+import random as _r
+_r.seed(11)
+MOTES = "".join(
+    f'  <circle class="mote" cx="{_r.uniform(.04, .96) * W:.0f}" cy="{_r.uniform(.35, .98) * H:.0f}" r="{_r.uniform(1, 2.4):.1f}" '
+    f'fill="{_r.choice([ACCENT_G, ACCENT_T, ACCENT_V])}" style="--o:{_r.uniform(.18, .4):.2f};animation-duration:{_r.uniform(16, 28):.1f}s;animation-delay:{-_r.uniform(0, 28):.1f}s"/>\n'
+    for _ in range(12))
+NX0, NX1, NSHIFT = (26, 400, 80) if PHONE else (54, 600, 120)
 _clip = '<text x="{x}" y="{y}" font-family="{f}" font-size="74" font-weight="700" letter-spacing="1">{t}</text>'
 NAME_CLIP = ("".join(_clip.format(x=26, y=y, f=SERIF, t=t) for t, y in [("Paing", 132), ("Hein Htet", 214)]) if PHONE
              else _clip.format(x=54, y=146, f=SERIF, t="Paing Hein Htet"))
@@ -146,7 +187,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#11161f"/></linearGradient>
     <radialGradient id="auraG" cx="0.08" cy="0.05" r="0.6"><stop offset="0" stop-color="#10b981" stop-opacity="0.16"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
     <radialGradient id="auraV" cx="0.95" cy="0.95" r="0.6"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.2"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.55" stop-color="#e6edf3"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
+    <linearGradient id="name" gradientUnits="userSpaceOnUse" x1="{NX0}" y1="0" x2="{NX1}" y2="0" spreadMethod="reflect"><animateTransform attributeName="gradientTransform" type="translate" values="0 0; {NSHIFT} 0; 0 0" dur="18s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.55" stop-color="#e6edf3"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
     <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="1130" y2="0">
       <stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.5" stop-color="{ACCENT_T}"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
     <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="96" y2="0"><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
@@ -158,15 +199,19 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .frame {{ fill: none; stroke: #30363d; }}
       .rise {{ opacity: 0; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) forwards; }}
       .eyebrow {{ font: 600 16px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
-      .name {{ font: 700 74px {SERIF}; letter-spacing: 1px; fill: url(#name); opacity: 0; animation: fadeTo 1.1s ease-out 2.1s forwards; }}
-      .nameStroke {{ font: 700 74px {SERIF}; letter-spacing: 1px; fill: none; stroke: url(#name); stroke-width: 1.1;
+      .name {{ font: 700 74px {SERIF}; fill: url(#name); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%;
+               animation: fadeTo 1.1s ease-out forwards, hop .9s cubic-bezier(.3,1.6,.5,1) both, ripple 14s ease-in-out infinite; }}
+      .nameStroke {{ font: 700 74px {SERIF}; fill: none; stroke: url(#name); stroke-width: 1.1;
                      stroke-dasharray: 520; stroke-dashoffset: 520;
-                     animation: draw 2.5s cubic-bezier(.45,.05,.25,1) .2s forwards, strokeOut 1s ease-out 2.7s forwards; }}
+                     animation: draw 2.5s cubic-bezier(.45,.05,.25,1) .2s forwards, strokeOut .6s ease-out 2.2s forwards; }}
       .tag {{ font: italic 400 26px {SERIF}; fill: #9198a1; }}
       .credV {{ font: 700 23px {SERIF}; fill: #e6edf3; }}
       .pCredL {{ font: 500 15px {SANS}; letter-spacing: 2px; fill: #7d8590; }}
       .credL {{ font: 500 13.5px {SANS}; letter-spacing: 2.5px; fill: #7d8590; }}
-      .dot {{ fill: {ACCENT_V}; }}
+      .dot {{ fill: {ACCENT_V}; transform-box: fill-box; transform-origin: center; animation: twinkle 9s ease-in-out infinite; }}
+      .spark {{ fill: #e6edf3; opacity: 0; filter: url(#glow); animation: spark {LOOP_S}s cubic-bezier(.2,.7,.3,1) infinite; }}
+      .beatRing {{ fill: none; stroke: {ACCENT_G}; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring {LOOP_S}s ease-out infinite; }}
+      .mote {{ opacity: 0; animation: mote linear infinite; }}
       .ghost {{ fill: none; stroke: #21262d; stroke-width: 1; }}
       .sig {{ fill: none; stroke: url(#line); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
               stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw {DRAW_S}s cubic-bezier(.45,.05,.25,1) .5s forwards; }}
@@ -202,6 +247,11 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       @keyframes comet {{ 0% {{ stroke-dashoffset: 26; opacity: 0 }} 3% {{ opacity: 1 }} {100 * TRAVEL_S / LOOP_S - 4:.1f}% {{ opacity: 1 }} {100 * TRAVEL_S / LOOP_S:.1f}% {{ stroke-dashoffset: -1000; opacity: 0 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
       @keyframes cometHalo {{ 0% {{ stroke-dashoffset: 40; opacity: 0 }} 3% {{ opacity: .4 }} {100 * TRAVEL_S / LOOP_S - 4:.1f}% {{ opacity: .4 }} {100 * TRAVEL_S / LOOP_S:.1f}% {{ stroke-dashoffset: -1000; opacity: 0 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
       @keyframes fadeTo {{ to {{ opacity: 1 }} }}
+      @keyframes hop {{ 0% {{ transform: none }} 35% {{ transform: translateY(-9px) scale(1.04) }} 70% {{ transform: translateY(1px) }} 100% {{ transform: none }} }}
+      @keyframes ripple {{ 0%, 6%, 100% {{ transform: none }} 3% {{ transform: translateY(-3px) }} }}
+      @keyframes twinkle {{ 0%, 88%, 100% {{ transform: rotate(0) scale(1); opacity: 1 }} 93% {{ transform: rotate(90deg) scale(1.6); opacity: .7 }} }}
+      @keyframes spark {{ 0% {{ offset-distance: 0%; opacity: 0 }} 1% {{ opacity: 1 }} 10% {{ offset-distance: 100%; opacity: 0 }} 100% {{ offset-distance: 100%; opacity: 0 }} }}
+      @keyframes mote {{ 0% {{ transform: translateY(0); opacity: 0 }} 15% {{ opacity: var(--o) }} 85% {{ opacity: var(--o) }} 100% {{ transform: translateY(-90px); opacity: 0 }} }}
       @keyframes strokeOut {{ to {{ stroke-opacity: 0 }} }}
       @keyframes fadeBand {{ to {{ opacity: .14 }} }}
       @keyframes pop {{ from {{ opacity: 0; transform: scale(.2) }} to {{ opacity: 1; transform: scale(1) }} }}
@@ -212,7 +262,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       @keyframes glint {{ 0% {{ transform: translateX(-300px) }} 22%,100% {{ transform: translateX(800px) }} }}
       @media (prefers-reduced-motion: reduce) {{
         * {{ animation: none !important; }}
-        .rise, .edge, .node, .via, .pt, .err, .res, .name {{ opacity: 1 }} .band {{ opacity: .14 }} .nameStroke {{ opacity: 0 }}
+        .rise, .edge, .node, .via, .pt, .err, .res, .name {{ opacity: 1 }} .spark, .beatRing, .mote {{ opacity: 0 }} .band {{ opacity: .14 }} .nameStroke {{ opacity: 0 }}
         .sig {{ stroke-dashoffset: 0 }} .comet, .cometHalo, .edgeFire, .nodeFire, .viaFire, .resFire, .glint {{ opacity: 0 }}
       }}
     </style>
@@ -222,7 +272,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
   <rect width="{W}" height="{H}" rx="12" fill="url(#auraG)"/>
   <rect width="{W}" height="{H}" rx="12" fill="url(#auraV)"/>
   <rect class="frame" x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" stroke-width="1"/>
-''')
+{MOTES}''')
 
 if PHONE:
     # ── phone: stacked text block ──
@@ -231,7 +281,7 @@ if PHONE:
         <line x1="30" y1="58" x2="64" y2="58" stroke="url(#rule)" stroke-width="1.5"/>
         <text class="eyebrow" x="76" y="63">BIOMEDICAL ENGINEERING · UCL</text>
       </g>
-    ''' + "".join(f'  <text class="nameStroke" x="26" y="{y}">{t}</text>\n  <text class="name" x="26" y="{y}">{t}</text>\n' for t, y in NAME_LINES) + f'''  <g clip-path="url(#nameClip)"><rect class="glint" x="0" y="60" width="120" height="180" fill="url(#shine)"/></g>
+    ''' + "".join("  " + name_stroke(t, 26, y) + "\n  " + name_letters(t, 26, y) + "\n" for t, y in NAME_LINES) + f'''  <g clip-path="url(#nameClip)"><rect class="glint" x="0" y="60" width="120" height="180" fill="url(#shine)"/></g>
       <g class="rise" style="animation-delay:1.9s">
         <text class="tag" x="28" y="268">I build the hardware that listens</text>
         <text class="tag" x="28" y="302">to the body, and the models that</text>
@@ -242,7 +292,7 @@ if PHONE:
     for i, (v, l) in enumerate(creds):
         y = 398 + i * 56
         add(f'''  <g class="rise" style="animation-delay:{2.1 + i * .15:.2f}s">
-        <rect class="dot" x="28" y="{y - 11}" width="7" height="7" transform="rotate(45 31.5 {y - 7.5})"/>
+        <g transform="rotate(45 31.5 {y - 7.5})"><rect class="dot" x="28" y="{y - 11}" width="7" height="7" style="animation-delay:{4 + i * 3:.1f}s"/></g>
         <text class="credV" x="48" y="{y}">{v}</text>
         <text class="credL pCredL" x="48" y="{y + 22}">{l}</text>
       </g>
@@ -254,8 +304,8 @@ else:
         <line x1="56" y1="66" x2="96" y2="66" stroke="url(#rule)" stroke-width="1.5"/>
         <text class="eyebrow" x="110" y="70">BIOMEDICAL ENGINEERING · UCL</text>
       </g>
-      <text class="nameStroke" x="54" y="146">Paing Hein Htet</text>
-      <text class="name" x="54" y="146">Paing Hein Htet</text>
+      {name_stroke("Paing Hein Htet", 54, 146)}
+      {name_letters("Paing Hein Htet", 54, 146)}
       <g clip-path="url(#nameClip)"><rect class="glint" x="0" y="70" width="120" height="90" fill="url(#shine)"/></g>
       <g class="rise" style="animation-delay:1.9s">
         <text class="tag" x="57" y="190">I build the hardware that listens to the body,</text>
@@ -268,7 +318,7 @@ else:
     for i, (v, l) in enumerate(creds):
         y = 72 + i * 58
         add(f'''  <g class="rise" style="animation-delay:{2.1 + i * .15:.2f}s">
-        <rect class="dot" x="{W - 56 - 4}" y="{y - 10}" width="6" height="6" transform="rotate(45 {W - 56 - 1} {y - 7})"/>
+        <g transform="rotate(45 {W - 56 - 1} {y - 7})"><rect class="dot" x="{W - 56 - 4}" y="{y - 10}" width="6" height="6" style="animation-delay:{4 + i * 3:.1f}s"/></g>
         <text class="credV" x="{W - 72}" y="{y - 2}" text-anchor="end">{v}</text>
         <text class="credL" x="{W - 72}" y="{y + 18}" text-anchor="end">{l}</text>
       </g>
@@ -320,6 +370,8 @@ add(f'''  <g class="err" style="animation-delay:{d_end:.2f}s">
   </g>
   <circle class="res" cx="{rx}" cy="{ry}" r="5" style="animation-delay:{d_end:.2f}s, {d_end + .6:.2f}s"/>
   <circle class="resFire" cx="{rx}" cy="{ry}" r="5" style="animation-delay:{at(F["result"]) - .05:.2f}s"/>
+{"".join(f'  <circle class="spark" r="1.8" style="offset-path: path(\'M {rx} {ry} L {rx + 26 * math.cos(a):.1f} {ry + 26 * math.sin(a):.1f}\'); animation-delay:{at(F["result"]):.2f}s"/>\n' for a in [k * math.pi / 4 + .3 for k in range(8)])}
+  <circle class="beatRing" cx="220" cy="{BASE - 52}" r="6" style="animation-delay:{at(F["beat"]) + .1:.2f}s"/>
 ''')
 
 add("  </g>\n")
