@@ -47,7 +47,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.kaggle.com/certification/competitions/painghtetsw/kaggriculture"><img src="https://raw.githubusercontent.com/Pai-88/pai-88/main/assets/kaggle-kaggriculture-certificate.webp?v=fb61b7d" width="520" alt="Kaggle certificate of achievement: placed 549th of 10,148 teams, Competition Bronze Medalist, Kaggriculture, awarded 15 October 2026"></a><br>
+  <a href="https://www.kaggle.com/certification/competitions/painghtetsw/kaggriculture"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/main/assets/kaggle-kaggriculture-certificate-dark.webp?v=fb61b7d"><img src="https://raw.githubusercontent.com/Pai-88/pai-88/main/assets/kaggle-kaggriculture-certificate.webp?v=fb61b7d" width="520" alt="Kaggle certificate of achievement: placed 549th of 10,148 teams, Competition Bronze Medalist, Kaggriculture, awarded 15 October 2026"></picture></a><br>
   <sub>Awarded 15 October 2026 · <a href="https://www.kaggle.com/certification/competitions/painghtetsw/kaggriculture">verify on Kaggle</a></sub>
 </p>
 
