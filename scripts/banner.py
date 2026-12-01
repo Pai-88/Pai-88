@@ -13,6 +13,7 @@ from __future__ import annotations
 import math
 import pathlib
 import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 PHONE = "--phone" in sys.argv
 W, H = (600, 720) if PHONE else (1200, 380)
@@ -248,22 +249,26 @@ def _gear_outline(r, teeth, depth, inner=False):
 
 
 def scene_gearbox():
-    """Crank charger: ring fixed, carrier driven by the crank, sun output at 5.35x (1 + R/S with R/S = 4.35)."""
-    S, R = 20.0, 87.0
-    P = (R - S) / 2
-    Tc = 24.0                                   # carrier (hand) period
-    Ts = Tc / 5.35                              # sun (generator) period, same direction
-    Tp = Tc / (1 + R / P)                       # planet spin relative to the carrier, opposite direction
-    ring = _gear_outline(R * .9, 40, 4, inner=True) + " " + "M 92 0 A 92 92 0 1 1 91.99 -.1 Z"
-    sun = _gear_outline(S * .9, 10, 3) + " M 6 0 A 6 6 0 1 1 5.99 -.1 Z"
-    planet = _gear_outline(P * .88, 16, 3) + " M 5 0 A 5 5 0 1 1 4.99 -.1 Z"
-    planets = "".join(
-        f'<g transform="translate({(S + P) * .9 * math.cos(a):.1f} {(S + P) * .9 * math.sin(a):.1f})"><path class="sk rot rev" style="animation-duration:{Tp:.2f}s" d="{planet}"/></g>'
-        for a in (0, 2 * math.pi / 3, 4 * math.pi / 3))
-    carrier = (f'<g class="rot" style="animation-duration:{Tc}s">{planets}'
-               f'<path class="sk acc" d="M 0 0 L 0 -112 M -6 -112 H 6"/></g>')
-    return (f'<g transform="scale(1 .55)"><path class="sk" d="{ring}"/>{carrier}'
-            f'<path class="sk acc rot" style="animation-duration:{Ts:.2f}s" d="{sun}"/></g>'), "Crank charger · 5.35:1 planetary"
+    """Crank charger, as built: a star drive. Planets on fixed pins, the ring is the cranked wheel, the sun is on the
+    motor shaft. Sun 17, planet 37, ring 91, module 2.4; ratio 91/17 = 5.35. Mesh phases solved in scripts/gears.py."""
+    import gears as G
+    a_sun, a_planets, a_ring = 0.0, [0.0693, 0.0750, 0.0750], 0.0234           # from `python scripts/gears.py`
+    Tr = 30.0                                                                    # one turn of the hand wheel
+    Tp, Ts = Tr * G.P / G.R, Tr * G.S / G.R                                      # planets same way, sun the other way
+    def d(pts):
+        return "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in pts) + " Z"
+    def spin(period, cx, cy, sign):
+        return (f'<animateTransform attributeName="transform" type="rotate" from="0 {cx:.1f} {cy:.1f}" '
+                f'to="{360 * sign} {cx:.1f} {cy:.1f}" dur="{period:.2f}s" repeatCount="indefinite"/>')
+    rim = G.M * G.R / 2 + 1.25 * G.M + 6
+    ring = (d(G.outline(G.R, a_ring, internal=True)) + f" M {rim:.1f} 0 A {rim:.1f} {rim:.1f} 0 1 1 {rim:.1f} -0.1 Z"
+            + f" M {rim:.1f} 0 L {rim + 16:.1f} 0 M {rim + 16:.1f} -4 L {rim + 16:.1f} 4")            # crank handle on the rim
+    parts = [f'<path class="sk" d="{ring}">{spin(Tr, 0, 0, 1)}</path>',
+             f'<path class="sk acc" d="{d(G.outline(G.S, a_sun))} M 5 0 A 5 5 0 1 1 5 -0.1 Z">{spin(Ts, 0, 0, -1)}</path>']
+    for (cx, cy), ap in zip(G.planet_centres(), a_planets):
+        parts.append(f'<path class="sk" d="{d(G.outline(G.P, ap, cx=cx, cy=cy))} M {cx + 4:.1f} {cy:.1f} A 4 4 0 1 1 {cx + 4:.1f} {cy - .1:.1f} Z">{spin(Tp, cx, cy, 1)}</path>')
+        parts.append(f'<circle class="sk" cx="{cx:.1f}" cy="{cy:.1f}" r="2"/>')                     # fixed pin
+    return f'<g transform="scale(.74 .41)">{"".join(parts)}</g>', "Crank charger · 91:17 star drive"
 
 
 def scene_emg():
@@ -318,7 +323,11 @@ def showcase(ox, oy, sc):
     out = []
     cap_y = oy + 104 * sc
     for k, (body, cap, _) in enumerate(scenes):
-        out.append(f'  <g class="scene" style="animation-delay:{1.2 + k * SCENE_S:.1f}s">{body}'
+        start = 1.2 + k * SCENE_S
+        out.append(f'  <g class="scene" display="none" opacity="0">'
+                   f'<animate attributeName="display" values="inline;none" keyTimes="0;{1 / N_SCENES:.4f}" calcMode="discrete" dur="{CYCLE}s" begin="{start:.1f}s" repeatCount="indefinite"/>'
+                   f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.025;.145;{1 / N_SCENES - .001:.4f};1" dur="{CYCLE}s" begin="{start:.1f}s" repeatCount="indefinite"/>'
+                   f'{body}'
                    f'<text class="sceneCap" x="{ox}" y="{cap_y:.0f}" text-anchor="middle">{cap}</text></g>\n')
     return "".join(out)
 
@@ -340,7 +349,7 @@ _r.seed(11)
 MOTES = "".join(
     f'  <circle class="mote" cx="{_r.uniform(.04, .96) * W:.0f}" cy="{_r.uniform(.35, .98) * H:.0f}" r="{_r.uniform(1, 2.4):.1f}" '
     f'fill="{_r.choice([ACCENT_G, ACCENT_T, ACCENT_V])}" style="--o:{_r.uniform(.18, .4):.2f};animation-duration:{_r.uniform(16, 28):.1f}s;animation-delay:{-_r.uniform(0, 28):.1f}s"/>\n'
-    for _ in range(12))
+    for _ in range(0))
 NX0, NX1, NSHIFT = (26, 400, 80) if PHONE else (54, 600, 120)
 _clip = '<text x="{x}" y="{y}" font-family="{f}" font-size="74" font-weight="700" letter-spacing="1">{t}</text>'
 NAME_CLIP = ("".join(_clip.format(x=26, y=y, f=SERIF, t=t) for t, y in [("Paing", 132), ("Hein Htet", 214)]) if PHONE
@@ -352,7 +361,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#11161f"/></linearGradient>
     <radialGradient id="auraG" cx="0.08" cy="0.05" r="0.6"><stop offset="0" stop-color="#10b981" stop-opacity="0.16"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
     <radialGradient id="auraV" cx="0.95" cy="0.95" r="0.6"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.2"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="name" gradientUnits="userSpaceOnUse" x1="{NX0}" y1="0" x2="{NX1}" y2="0" spreadMethod="reflect"><animateTransform attributeName="gradientTransform" type="translate" values="0 0; {NSHIFT} 0; 0 0" dur="18s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.55" stop-color="#e6edf3"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
+    <linearGradient id="name" gradientUnits="userSpaceOnUse" x1="{NX0}" y1="0" x2="{NX1}" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.55" stop-color="#e6edf3"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
     <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="1130" y2="0">
       <stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.5" stop-color="{ACCENT_T}"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
     <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="96" y2="0"><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
@@ -365,7 +374,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .rise {{ opacity: 0; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) forwards; }}
       .eyebrow {{ font: 600 16px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
       .name {{ font: 700 74px {SERIF}; fill: url(#name); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%;
-               animation: fadeTo 1.1s ease-out forwards, hop .9s cubic-bezier(.3,1.6,.5,1) both, ripple 14s ease-in-out infinite; }}
+               animation: fadeTo 1.1s ease-out forwards, hop .9s cubic-bezier(.3,1.6,.5,1) both; }}
       .nameStroke {{ font: 700 74px {SERIF}; fill: none; stroke: url(#name); stroke-width: 1.1;
                      stroke-dasharray: 520; stroke-dashoffset: 520;
                      animation: draw 2.5s cubic-bezier(.45,.05,.25,1) .2s forwards, strokeOut .6s ease-out 2.2s forwards; }}
@@ -373,12 +382,11 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .credV {{ font: 700 23px {SERIF}; fill: #e6edf3; }}
       .pCredL {{ font: 500 15px {SANS}; letter-spacing: 2px; fill: #7d8590; }}
       .credL {{ font: 500 13.5px {SANS}; letter-spacing: 2.5px; fill: #7d8590; }}
-      .dot {{ fill: {ACCENT_V}; transform-box: fill-box; transform-origin: center; animation: twinkle 9s ease-in-out infinite; }}
-      .spark {{ fill: #e6edf3; opacity: 0; filter: url(#glow); animation: spark {LOOP_S}s cubic-bezier(.2,.7,.3,1) infinite; }}
+      .dot {{ fill: {ACCENT_V}; transform-box: fill-box; transform-origin: center;  }}
+      .spark {{ fill: #e6edf3; opacity: 0; animation: spark {LOOP_S}s cubic-bezier(.2,.7,.3,1) infinite; }}
       .beatRing {{ fill: none; stroke: {ACCENT_G}; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring {LOOP_S}s ease-out infinite; }}
       .mote {{ opacity: 0; animation: mote linear infinite; }}
       .lurk {{ opacity: 0; animation: fadeTo 3s ease-out 1.2s forwards; }}
-      .scene {{ opacity: 0; animation: sceneCycle {CYCLE}s linear infinite; }}
       .sceneCap {{ font: 600 11px {SANS}; letter-spacing: 2.5px; fill: #7d8590; text-transform: uppercase; }}
       .sk {{ fill: none; stroke: {ACCENT_T}; stroke-opacity: .34; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }}
       .sk.acc {{ stroke: {ACCENT_V}; stroke-opacity: .55; }}
@@ -389,7 +397,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .gripR {{ transform-box: fill-box; transform-origin: 50% 100%; animation: gripR 4s ease-in-out infinite; }}
       .gripBall {{ animation: fadePulse 4s ease-in-out infinite; }}
       .trail {{ stroke-dasharray: 3 5; }}
-      .ttBall {{ fill: #e6edf3; opacity: .8; filter: url(#glow); animation: ttFly 2.6s cubic-bezier(.4,.1,.6,.9) infinite; }}
+      .ttBall {{ fill: #e6edf3; opacity: .8; animation: ttFly 2.6s cubic-bezier(.4,.1,.6,.9) infinite; }}
       .dupA {{ animation: dupMerge 8s ease-in-out infinite; }}
       .inj {{ fill: {ACCENT_V}; opacity: 0; animation: inj 6.4s linear infinite; }}
       .blob {{ transform-box: fill-box; transform-origin: center; animation: blob 6.4s ease-in-out infinite; }}
@@ -400,19 +408,19 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .ghost {{ fill: none; stroke: #21262d; stroke-width: 1; }}
       .sig {{ fill: none; stroke: url(#line); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
               stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw {DRAW_S}s cubic-bezier(.45,.05,.25,1) .5s forwards; }}
-      .comet {{ fill: none; stroke: #f0f6fc; stroke-width: 2.4; stroke-linecap: round; filter: url(#glow);
+      .comet {{ fill: none; stroke: #f0f6fc; stroke-width: 2.4; stroke-linecap: round;
                 stroke-dasharray: 26 1000; stroke-dashoffset: 26; opacity: 0;
                 animation: comet {LOOP_S}s linear {START}s infinite; }}
-      .cometHalo {{ fill: none; stroke: {ACCENT_T}; stroke-width: 8; stroke-linecap: round; filter: url(#bloom);
+      .cometHalo {{ fill: none; stroke: {ACCENT_T}; stroke-width: 9; stroke-linecap: round; stroke-opacity: .35;
                     stroke-dasharray: 40 1000; stroke-dashoffset: 40; opacity: 0;
                     animation: cometHalo {LOOP_S}s linear {START}s infinite; }}
       .edge {{ stroke: #30363d; stroke-width: 1; opacity: 0; animation: fadeTo .6s ease-out forwards; }}
       .edgeFire {{ stroke: {ACCENT_T}; stroke-width: 1.2; opacity: 0; animation: fire {LOOP_S}s ease-out infinite; }}
       .node {{ fill: #0d1117; stroke: #6e7681; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center;
                animation: pop .5s cubic-bezier(.2,.8,.2,1.4) forwards; }}
-      .nodeFire {{ fill: {ACCENT_T}; opacity: 0; filter: url(#glow); animation: fire {LOOP_S}s ease-out infinite; }}
+      .nodeFire {{ fill: {ACCENT_T}; opacity: 0; animation: fire {LOOP_S}s ease-out infinite; }}
       .via {{ fill: #0d1117; stroke: {ACCENT_G}; stroke-width: 1.4; opacity: 0; animation: fadeTo .5s ease-out forwards; }}
-      .viaFire {{ fill: {ACCENT_G}; opacity: 0; filter: url(#glow); animation: fire {LOOP_S}s ease-out infinite; }}
+      .viaFire {{ fill: {ACCENT_G}; opacity: 0; animation: fire {LOOP_S}s ease-out infinite; }}
       .band {{ fill: {ACCENT_V}; opacity: 0; animation: fadeBand 1.2s ease-out forwards; }}
       .pt {{ fill: #9198a1; opacity: 0; animation: fadeTo .5s ease-out forwards; }}
       .err {{ stroke: #e6edf3; stroke-width: 1.4; opacity: 0; animation: fadeTo .6s ease-out forwards; }}
@@ -432,7 +440,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       @keyframes comet {{ 0% {{ stroke-dashoffset: 26; opacity: 0 }} 3% {{ opacity: 1 }} {100 * TRAVEL_S / LOOP_S - 4:.1f}% {{ opacity: 1 }} {100 * TRAVEL_S / LOOP_S:.1f}% {{ stroke-dashoffset: -1000; opacity: 0 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
       @keyframes cometHalo {{ 0% {{ stroke-dashoffset: 40; opacity: 0 }} 3% {{ opacity: .4 }} {100 * TRAVEL_S / LOOP_S - 4:.1f}% {{ opacity: .4 }} {100 * TRAVEL_S / LOOP_S:.1f}% {{ stroke-dashoffset: -1000; opacity: 0 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
       @keyframes fadeTo {{ to {{ opacity: 1 }} }}
-      @keyframes sceneCycle {{ 0% {{ opacity: 0 }} 2.5% {{ opacity: 1 }} 14.5% {{ opacity: 1 }} 16.6%, 100% {{ opacity: 0 }} }}
+      @keyframes sceneCycle {{ 0% {{ opacity: 0; display: inline }} 2.5% {{ opacity: 1 }} 14.5% {{ opacity: 1 }} 16.6% {{ opacity: 0; display: inline }} 16.7%, 100% {{ opacity: 0; display: none }} }}
       @keyframes spin {{ to {{ transform: rotate(360deg) }} }}
       @keyframes dashMove {{ to {{ stroke-dashoffset: -22 }} }}
       @keyframes gripL {{ 0%, 15%, 100% {{ transform: rotate(-14deg) }} 45%, 70% {{ transform: rotate(6deg) }} }}
@@ -453,7 +461,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       @keyframes pop {{ from {{ opacity: 0; transform: scale(.2) }} to {{ opacity: 1; transform: scale(1) }} }}
       @keyframes fire {{ 0% {{ opacity: .95 }} 18% {{ opacity: 0 }} 100% {{ opacity: 0 }} }}
       @keyframes ring {{ 0% {{ opacity: .9; transform: scale(1) }} 22% {{ opacity: 0; transform: scale(3.2) }} 100% {{ opacity: 0; transform: scale(3.2) }} }}
-      @keyframes breathe {{ 0%,100% {{ filter: none }} 50% {{ filter: url(#glow) }} }}
+      @keyframes breathe {{ 0%,100% {{ r: 5 }} 50% {{ r: 6 }} }}
       @keyframes lit {{ 0% {{ fill: #e6edf3 }} 22% {{ fill: #6e7681 }} 100% {{ fill: #6e7681 }} }}
       @keyframes glint {{ 0% {{ transform: translateX(-300px) }} 22%,100% {{ transform: translateX(800px) }} }}
       @media (prefers-reduced-motion: reduce) {{
@@ -529,10 +537,9 @@ add(f'  <path class="ghost" d="{p.d}"/>\n')
 edges, fires = [], []
 for li in range(len(LAYERS) - 1):
     (x0, ys0), (x1, ys1) = LAYERS[li], LAYERS[li + 1]
-    for y0 in ys0:
-        for y1 in ys1:
-            edges.append(f'<line class="edge" x1="{x0}" y1="{y0}" x2="{x1}" y2="{y1}" style="animation-delay:{.5 + DRAW_S * F[f"layer{li}"]:.2f}s"/>')
-            fires.append(f'<line class="edgeFire" x1="{x0}" y1="{y0}" x2="{x1}" y2="{y1}" style="animation-delay:{at(F[f"layer{li}"]):.2f}s"/>')
+    d = " ".join(f"M {x0} {y0} L {x1} {y1}" for y0 in ys0 for y1 in ys1)
+    edges.append(f'<path class="edge" d="{d}" style="animation-delay:{.5 + DRAW_S * F[f"layer{li}"]:.2f}s"/>')
+    fires.append(f'<path class="edgeFire" d="{d}" style="animation-delay:{at(F[f"layer{li}"]):.2f}s"/>')
 add("  " + "\n  ".join(edges) + "\n")
 add("  " + "\n  ".join(fires) + "\n")
 
@@ -554,7 +561,8 @@ for i, (x, y) in enumerate(VIAS):
 for li, (x, ys) in enumerate(LAYERS):
     for y in ys:
         add(f'  <circle class="node" cx="{x}" cy="{y}" r="4.2" style="animation-delay:{.5 + DRAW_S * F[f"layer{li}"]:.2f}s"/>\n')
-        add(f'  <circle class="nodeFire" cx="{x}" cy="{y}" r="2.8" style="animation-delay:{at(F[f"layer{li}"]):.2f}s"/>\n')
+    dots = " ".join(f"M {x - 2.8} {y} a 2.8 2.8 0 1 0 5.6 0 a 2.8 2.8 0 1 0 -5.6 0" for y in ys)
+    add(f'  <path class="nodeFire" d="{dots}" style="animation-delay:{at(F[f"layer{li}"]):.2f}s"/>\n')
 
 # result with error bar
 rx, ry = RESULT
