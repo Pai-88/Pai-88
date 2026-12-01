@@ -151,7 +151,10 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .frame {{ fill: none; stroke: #30363d; }}
       .rise {{ opacity: 0; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) forwards; }}
       .eyebrow {{ font: 600 12px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
-      .name {{ font: 700 62px {SERIF}; letter-spacing: 1px; fill: url(#name); }}
+      .name {{ font: 700 62px {SERIF}; letter-spacing: 1px; fill: url(#name); opacity: 0; animation: fadeTo 1.1s ease-out 2.1s forwards; }}
+      .nameStroke {{ font: 700 62px {SERIF}; letter-spacing: 1px; fill: none; stroke: url(#name); stroke-width: 1.1;
+                     stroke-dasharray: 520; stroke-dashoffset: 520;
+                     animation: draw 2.5s cubic-bezier(.45,.05,.25,1) .2s forwards, strokeOut 1s ease-out 2.7s forwards; }}
       .tag {{ font: italic 400 21px {SERIF}; fill: #9198a1; }}
       .credV {{ font: 600 17px {SERIF}; fill: #e6edf3; }}
       .credL {{ font: 500 10.5px {SANS}; letter-spacing: 3px; fill: #7d8590; }}
@@ -183,12 +186,13 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .num {{ font: italic 600 13px {SERIF}; fill: #9198a1; }}
       .stageFire {{ animation: lit {LOOP_S}s ease-out infinite; }}
       .tick {{ stroke: #30363d; stroke-width: 1; }}
-      .glint {{ animation: glint 7s ease-in-out 2.4s infinite; transform: translateX(-300px); }}
+      .glint {{ animation: glint 7s ease-in-out 3.3s infinite; transform: translateX(-300px); }}
       @keyframes rise {{ from {{ opacity: 0; transform: translateY(12px) }} to {{ opacity: 1; transform: none }} }}
       @keyframes draw {{ to {{ stroke-dashoffset: 0 }} }}
       @keyframes comet {{ 0% {{ stroke-dashoffset: 26; opacity: 1 }} 96% {{ opacity: 1 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
       @keyframes cometHalo {{ 0% {{ stroke-dashoffset: 40; opacity: .55 }} 96% {{ opacity: .55 }} 100% {{ stroke-dashoffset: -1000; opacity: 0 }} }}
       @keyframes fadeTo {{ to {{ opacity: 1 }} }}
+      @keyframes strokeOut {{ to {{ stroke-opacity: 0 }} }}
       @keyframes fadeBand {{ to {{ opacity: .14 }} }}
       @keyframes pop {{ from {{ opacity: 0; transform: scale(.2) }} to {{ opacity: 1; transform: scale(1) }} }}
       @keyframes fire {{ 0% {{ opacity: .95 }} 18% {{ opacity: 0 }} 100% {{ opacity: 0 }} }}
@@ -198,7 +202,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       @keyframes glint {{ 0% {{ transform: translateX(-300px) }} 30%,100% {{ transform: translateX(800px) }} }}
       @media (prefers-reduced-motion: reduce) {{
         * {{ animation: none !important; }}
-        .rise, .edge, .node, .via, .pt, .err, .res {{ opacity: 1 }} .band {{ opacity: .14 }}
+        .rise, .edge, .node, .via, .pt, .err, .res, .name {{ opacity: 1 }} .band {{ opacity: .14 }} .nameStroke {{ opacity: 0 }}
         .sig {{ stroke-dashoffset: 0 }} .comet, .cometHalo, .edgeFire, .nodeFire, .viaFire, .resFire, .glint {{ opacity: 0 }}
       }}
     </style>
@@ -215,9 +219,10 @@ add(f'''  <g class="rise" style="animation-delay:.1s">
     <line x1="56" y1="66" x2="96" y2="66" stroke="url(#rule)" stroke-width="1.5"/>
     <text class="eyebrow" x="110" y="70">BIOMEDICAL ENGINEERING · UCL</text>
   </g>
-  <g class="rise" style="animation-delay:.25s"><text class="name" x="56" y="140">Paing Hein Htet</text></g>
+  <text class="nameStroke" x="56" y="140">Paing Hein Htet</text>
+  <text class="name" x="56" y="140">Paing Hein Htet</text>
   <g clip-path="url(#nameClip)"><rect class="glint" x="0" y="70" width="120" height="90" fill="url(#shine)"/></g>
-  <g class="rise" style="animation-delay:.45s">
+  <g class="rise" style="animation-delay:1.9s">
     <text class="tag" x="58" y="182">I build the hardware that listens to the body,</text>
     <text class="tag" x="58" y="210">and the models that make honest sense of it.</text>
   </g>
@@ -227,7 +232,7 @@ add(f'''  <g class="rise" style="animation-delay:.1s">
 creds = [("Kaggle bronze", "TOP 5.4% OF 10,148 TEAMS"), ("Preprint, 2026", "DUPLICATE LEAKAGE AUDIT"), ("UCL MEng", "2025 – 2029")]
 for i, (v, l) in enumerate(creds):
     y = 70 + i * 52
-    add(f'''  <g class="rise" style="animation-delay:{.55 + i * .12:.2f}s">
+    add(f'''  <g class="rise" style="animation-delay:{2.1 + i * .15:.2f}s">
     <rect class="dot" x="{W - 56 - 4}" y="{y - 10}" width="6" height="6" transform="rotate(45 {W - 56 - 1} {y - 7})"/>
     <text class="credV" x="{W - 72}" y="{y - 2}" text-anchor="end">{v}</text>
     <text class="credL" x="{W - 72}" y="{y + 16}" text-anchor="end">{l}</text>
