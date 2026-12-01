@@ -147,18 +147,18 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
     <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.6"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
-    <clipPath id="nameClip"><text x="56" y="140" font-family="{SERIF}" font-size="62" font-weight="700" letter-spacing="1">Paing Hein Htet</text></clipPath>
+    <clipPath id="nameClip"><text x="54" y="146" font-family="{SERIF}" font-size="74" font-weight="700" letter-spacing="1">Paing Hein Htet</text></clipPath>
     <style>
       .frame {{ fill: none; stroke: #30363d; }}
       .rise {{ opacity: 0; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) forwards; }}
-      .eyebrow {{ font: 600 13.5px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
-      .name {{ font: 700 62px {SERIF}; letter-spacing: 1px; fill: url(#name); opacity: 0; animation: fadeTo 1.1s ease-out 2.1s forwards; }}
-      .nameStroke {{ font: 700 62px {SERIF}; letter-spacing: 1px; fill: none; stroke: url(#name); stroke-width: 1.1;
+      .eyebrow {{ font: 600 16px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
+      .name {{ font: 700 74px {SERIF}; letter-spacing: 1px; fill: url(#name); opacity: 0; animation: fadeTo 1.1s ease-out 2.1s forwards; }}
+      .nameStroke {{ font: 700 74px {SERIF}; letter-spacing: 1px; fill: none; stroke: url(#name); stroke-width: 1.1;
                      stroke-dasharray: 520; stroke-dashoffset: 520;
                      animation: draw 2.5s cubic-bezier(.45,.05,.25,1) .2s forwards, strokeOut 1s ease-out 2.7s forwards; }}
-      .tag {{ font: italic 400 22px {SERIF}; fill: #9198a1; }}
-      .credV {{ font: 700 19px {SERIF}; fill: #e6edf3; }}
-      .credL {{ font: 500 12px {SANS}; letter-spacing: 2.5px; fill: #7d8590; }}
+      .tag {{ font: italic 400 26px {SERIF}; fill: #9198a1; }}
+      .credV {{ font: 700 23px {SERIF}; fill: #e6edf3; }}
+      .credL {{ font: 500 13.5px {SANS}; letter-spacing: 2.5px; fill: #7d8590; }}
       .dot {{ fill: {ACCENT_V}; }}
       .ghost {{ fill: none; stroke: #21262d; stroke-width: 1; }}
       .sig {{ fill: none; stroke: url(#line); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
@@ -183,8 +183,8 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
               animation: pop .6s cubic-bezier(.2,.8,.2,1.4) forwards, breathe 2.8s ease-in-out infinite; }}
       .resFire {{ fill: none; stroke: {ACCENT_V}; stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center;
                   animation: ring {LOOP_S}s ease-out infinite; }}
-      .stage {{ font: 600 12.5px {SANS}; letter-spacing: 4px; fill: #6e7681; }}
-      .num {{ font: italic 400 15px {SERIF}; fill: #9198a1; }}
+      .stage {{ font: 600 15.5px {SANS}; letter-spacing: 4px; fill: #6e7681; }}
+      .num {{ font: italic 400 18px {SERIF}; fill: #9198a1; }}
       .stageFire {{ animation: lit {LOOP_S}s ease-out infinite; }}
       .tick {{ stroke: #30363d; stroke-width: 1; }}
       .glint {{ animation: glint 7s ease-in-out 3.3s infinite; transform: translateX(-300px); }}
@@ -220,23 +220,23 @@ add(f'''  <g class="rise" style="animation-delay:.1s">
     <line x1="56" y1="66" x2="96" y2="66" stroke="url(#rule)" stroke-width="1.5"/>
     <text class="eyebrow" x="110" y="70">BIOMEDICAL ENGINEERING · UCL</text>
   </g>
-  <text class="nameStroke" x="56" y="140">Paing Hein Htet</text>
-  <text class="name" x="56" y="140">Paing Hein Htet</text>
+  <text class="nameStroke" x="54" y="146">Paing Hein Htet</text>
+  <text class="name" x="54" y="146">Paing Hein Htet</text>
   <g clip-path="url(#nameClip)"><rect class="glint" x="0" y="70" width="120" height="90" fill="url(#shine)"/></g>
   <g class="rise" style="animation-delay:1.9s">
-    <text class="tag" x="58" y="182">I build the hardware that listens to the body,</text>
-    <text class="tag" x="58" y="210">and the models that make honest sense of it.</text>
+    <text class="tag" x="57" y="190">I build the hardware that listens to the body,</text>
+    <text class="tag" x="57" y="222">and the models that make honest sense of it.</text>
   </g>
 ''')
 
 # ── credentials, right column ──
 creds = [("Kaggle bronze", "TOP 5.4% OF 10,148 TEAMS"), ("Preprint, 2026", "DUPLICATE LEAKAGE AUDIT"), ("UCL MEng", "2025 – 2029")]
 for i, (v, l) in enumerate(creds):
-    y = 70 + i * 52
+    y = 72 + i * 58
     add(f'''  <g class="rise" style="animation-delay:{2.1 + i * .15:.2f}s">
     <rect class="dot" x="{W - 56 - 4}" y="{y - 10}" width="6" height="6" transform="rotate(45 {W - 56 - 1} {y - 7})"/>
     <text class="credV" x="{W - 72}" y="{y - 2}" text-anchor="end">{v}</text>
-    <text class="credL" x="{W - 72}" y="{y + 16}" text-anchor="end">{l}</text>
+    <text class="credL" x="{W - 72}" y="{y + 18}" text-anchor="end">{l}</text>
   </g>
 ''')
 

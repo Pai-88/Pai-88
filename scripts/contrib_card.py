@@ -148,8 +148,8 @@ def render(created_year: int, weeks: list, days: dict[str, int]) -> str:
     def stat(x, value, label, delay):
         return (
             f'<g class="rise" style="animation-delay:{delay}s">'
-            f'<text class="val" x="{x}" y="226" text-anchor="middle">{value:,}</text>'
-            f'<text class="lab" x="{x}" y="250" text-anchor="middle">{label}</text></g>'
+            f'<text class="val" x="{x}" y="232" text-anchor="middle">{value:,}</text>'
+            f'<text class="lab" x="{x}" y="260" text-anchor="middle">{label}</text></g>'
         )
 
     legend_x = gx + grid_w - 5 * 18 - 70
@@ -170,13 +170,13 @@ def render(created_year: int, weeks: list, days: dict[str, int]) -> str:
     <clipPath id="numClip"><text x="600" y="150" text-anchor="middle" font-family="{SERIF}" font-size="88" font-weight="700">{total_all:,}</text></clipPath>
     <style>
       .frame {{ fill: none; stroke: #30363d; }}
-      .eyebrow {{ font: 500 14px {SANS}; letter-spacing: 7px; fill: #9198a1; }}
+      .eyebrow {{ font: 600 16px {SANS}; letter-spacing: 7px; fill: #9198a1; }}
       .big {{ font: 700 88px {SERIF}; fill: url(#accent); }}
-      .since {{ font: italic 18px {SERIF}; fill: #34d399; }}
-      .val {{ font: 700 32px Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif; fill: #e6edf3; }}
-      .lab {{ font: 500 12.5px {SANS}; letter-spacing: 3.5px; fill: #7d8590; }}
+      .since {{ font: italic 22px {SERIF}; fill: #34d399; }}
+      .val {{ font: 700 40px Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif; fill: #e6edf3; }}
+      .lab {{ font: 600 14px {SANS}; letter-spacing: 3px; fill: #7d8590; }}
       .sep {{ stroke: #30363d; }}
-      .small {{ font: 500 12px {SANS}; letter-spacing: 2px; fill: #6e7681; }}
+      .small {{ font: 500 14px {SANS}; letter-spacing: 2px; fill: #6e7681; }}
       .rise {{ opacity: 0; animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }}
       .c {{ opacity: 0; animation: pop .5s ease-out forwards; transform-box: fill-box; transform-origin: center; }}
       .hot {{ animation: pop .5s ease-out forwards, glow 3s ease-in-out 4s infinite; }}
@@ -196,7 +196,7 @@ def render(created_year: int, weeks: list, days: dict[str, int]) -> str:
   <g class="rise" style="animation-delay:.1s"><text class="eyebrow" x="600" y="58" text-anchor="middle">TOTAL CONTRIBUTIONS</text></g>
   <g class="rise" style="animation-delay:.3s"><text class="big" x="600" y="150" text-anchor="middle">{total_all:,}</text></g>
   <g clip-path="url(#numClip)"><rect class="glint" x="0" y="60" width="160" height="110" fill="url(#shine)"/></g>
-  <g class="rise" style="animation-delay:.5s"><text class="since" x="600" y="180" text-anchor="middle">since {created_year}</text></g>
+  <g class="rise" style="animation-delay:.5s"><text class="since" x="600" y="186" text-anchor="middle">since {created_year}</text></g>
 
   {stat(285, last_year, "LAST 12 MONTHS", .7)}
   <line class="sep" x1="390" y1="200" x2="390" y2="252"/>
