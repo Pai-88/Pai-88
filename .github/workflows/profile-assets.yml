@@ -33,7 +33,7 @@ jobs:
       - name: Contributions card
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/contrib_card.py --user "${{ github.repository_owner }}" --out dist/contributions.svg
+        run: python scripts/contrib_card.py --user "${{ github.repository_owner }}" --out-dir dist
 
       - name: Contribution snake
         uses: Platane/snk@v3

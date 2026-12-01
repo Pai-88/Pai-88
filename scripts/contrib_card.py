@@ -1,8 +1,8 @@
 """Render a black-and-silver contributions card (SVG) from the GitHub GraphQL API.
 
 Usage:
-    GITHUB_TOKEN=... python scripts/contrib_card.py --user Pai-88 --out dist/contributions.svg
-    python scripts/contrib_card.py --fake --out preview.svg   # offline preview with synthetic data
+    GITHUB_TOKEN=... python scripts/contrib_card.py --user Pai-88 --out-dir dist
+    python scripts/contrib_card.py --fake --out-dir preview   # offline preview with synthetic data
 
 Standard library only, so the workflow needs no installs.
 """
@@ -13,6 +13,7 @@ import datetime as dt
 import json
 import os
 import random
+import sys
 import urllib.request
 from xml.sax.saxutils import escape
 
@@ -211,14 +212,20 @@ def render(created_year: int, weeks: list, days: dict[str, int]) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", default="Pai-88")
-    ap.add_argument("--out", default="dist/contributions.svg")
+    ap.add_argument("--out-dir", default="dist")
     ap.add_argument("--fake", action="store_true")
     a = ap.parse_args()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from themes import to_light
+
     data = fake() if a.fake else fetch(a.user, os.environ["GITHUB_TOKEN"])
-    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-    with open(a.out, "w") as f:
-        f.write(render(*data))
-    print(f"wrote {a.out}")
+    svg = render(*data)
+    os.makedirs(a.out_dir, exist_ok=True)
+    for name, body in (("contributions-dark.svg", svg), ("contributions-light.svg", to_light(svg))):
+        path = os.path.join(a.out_dir, name)
+        with open(path, "w") as f:
+            f.write(body)
+        print(f"wrote {path}")
 
 
 if __name__ == "__main__":

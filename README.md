@@ -1,18 +1,19 @@
-<a href="https://paingheinhtet.com"><img src="assets/banner.svg" width="100%" alt="Paing Hein Htet: clinical machine learning, embedded firmware and PCB design"></a>
+<a href="https://paingheinhtet.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" width="100%" alt="Paing Hein Htet: clinical machine learning, embedded firmware and PCB design"></picture></a>
 
 <p align="center">
-  <a href="https://paingheinhtet.com"><img src="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&weight=600&size=26&duration=3200&pause=1000&color=C9CED6&center=true&vCenter=true&width=640&lines=Machine+learning+for+clinical+data;Embedded+firmware+%26+PCB+design;MEng+Biomedical+Engineering+%C2%B7+UCL" alt="Clinical ML, embedded firmware and PCB design"></a>
+  <a href="https://paingheinhtet.com"><img src="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&weight=600&size=26&duration=3200&pause=1000&color=6E7781&center=true&vCenter=true&width=640&lines=Machine+learning+for+clinical+data;Embedded+firmware+%26+PCB+design;MEng+Biomedical+Engineering+%C2%B7+UCL" alt="Clinical ML, embedded firmware and PCB design"></a>
 </p>
 
 <p align="center">
-  <a href="https://paingheinhtet.com"><img src="assets/website-button.svg" width="360" alt="Visit my website: paingheinhtet.com"></a>
+  <a href="https://paingheinhtet.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/website-button-dark.svg"><img src="assets/website-button-light.svg" width="360" alt="Visit my website: paingheinhtet.com"></picture></a>
 </p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/paing-hein-htet-3115b4373"><img src="https://img.shields.io/badge/LinkedIn-0d0d0d?style=for-the-badge&logo=linkedin&logoColor=C9CED6" alt="LinkedIn"></a>
+  <a href="https://www.kaggle.com/painghtetsw"><img src="https://img.shields.io/badge/Kaggle-0d0d0d?style=for-the-badge&logo=kaggle&logoColor=C9CED6" alt="Kaggle"></a>
   <a href="https://doi.org/10.5281/zenodo.22782147"><img src="https://img.shields.io/badge/Preprint-0d0d0d?style=for-the-badge&logo=zenodo&logoColor=C9CED6" alt="Preprint on Zenodo"></a></p>
 
-<img src="assets/divider.svg" width="100%" alt="">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>
 
 <h2 align="center">Research</h2>
 
@@ -26,7 +27,25 @@
   Measuring the effect, duplicate leakage inflates reported AUROC by <b>+0.176</b>.
 </p>
 
-<img src="assets/divider.svg" width="100%" alt="">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>
+
+<h2 align="center">Kaggle</h2>
+
+<p align="center">
+  <a href="https://www.kaggle.com/certification/competitions/painghtetsw/kaggriculture"><img src="https://img.shields.io/badge/Competition_Bronze_Medal-549th_of_10%2C148_teams_·_top_5.4%25-CD7F32?style=for-the-badge&logo=kaggle&logoColor=white&labelColor=0d0d0d" alt="Kaggle Competition Bronze Medal: 549th of 10,148 teams, top 5.4%"></a>
+</p>
+
+<p align="center">
+  <b><a href="https://www.kaggle.com/competitions/kaggriculture">Kaggriculture 2026</a></b>: market-timing layers for Kaggle's two-farm simulation competition.<br>
+  Predicted rival order lists from their public engine and sold one slot ahead; every build was replayed against 401 recorded ladder games before submitting.
+</p>
+
+<p align="center">
+  <a href="https://www.kaggle.com/certification/competitions/painghtetsw/kaggriculture"><img src="assets/kaggle-kaggriculture-certificate.webp" width="520" alt="Kaggle certificate of achievement: placed 549th of 10,148 teams, Competition Bronze Medalist, Kaggriculture, awarded 15 October 2026"></a><br>
+  <sub>Awarded 15 October 2026 · <a href="https://www.kaggle.com/certification/competitions/painghtetsw/kaggriculture">verify on Kaggle</a></sub>
+</p>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>
 
 <h2 align="center">Hardware and embedded</h2>
 
@@ -46,7 +65,7 @@
 | [**watch-sentinel**](https://github.com/Pai-88/watch-sentinel) | Illness early-warning from Apple Watch data against a personal robust baseline, with a SwiftUI HealthKit exporter. | Validated on synthetic data so far |
 | [**wave-lab-analyzer**](https://github.com/Pai-88/wave-lab-analyzer) | Real-time harmonic analyser in the browser. [Live demo](https://paingheinhtet.com/wave-lab-analyzer/live.html). | Live |
 
-<img src="assets/divider.svg" width="100%" alt="">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>
 
 <h2 align="center">Toolbox</h2>
 
@@ -93,19 +112,19 @@
   <img src="https://img.shields.io/badge/Git-0d0d0d?style=for-the-badge&logo=git&logoColor=C9CED6" alt="Git">
 </p>
 
-<img src="assets/divider.svg" width="100%" alt="">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>
 
 <h2 align="center">Contributions</h2>
 
-<img src="https://raw.githubusercontent.com/Pai-88/pai-88/output/contributions.svg" width="100%" alt="Contribution totals, streaks and heatmap">
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/output/contributions-dark.svg"><img src="https://raw.githubusercontent.com/Pai-88/pai-88/output/contributions-light.svg" width="100%" alt="Contribution totals, streaks and heatmap"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake-mono-dark.svg">
   <img src="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake-mono-light.svg" width="100%" alt="Snake eating the contribution graph">
 </picture>
 
-<img src="assets/divider.svg" width="100%" alt="">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>
 
 <p align="center">
-  <a href="https://paingheinhtet.com"><img src="assets/website-button.svg" width="300" alt="Visit my website: paingheinhtet.com"></a>
+  <a href="https://paingheinhtet.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/website-button-dark.svg"><img src="assets/website-button-light.svg" width="300" alt="Visit my website: paingheinhtet.com"></picture></a>
 </p>
