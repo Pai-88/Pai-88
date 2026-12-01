@@ -95,6 +95,14 @@ DRAW = {
     "sql":    ("M4 6 C 4 3.5, 20 3.5, 20 6 C 20 8.5, 4 8.5, 4 6 Z M4 6 V18 C 4 20.5, 20 20.5, 20 18 V6 M4 12 C 4 14.5, 20 14.5, 20 12", []),
     "plot":   ("M3.5 20.5 V3.5 M3.5 20.5 H20.5 M5.5 16.5 L9.5 10.5 L13 13.5 L19 6", [(9.5, 10.5), (13, 13.5), (19, 6)]),
     "audio":  ("M3.5 9 H7.5 L12.5 5 V19 L7.5 15 H3.5 Z M15.5 9 C 17 10.5, 17 13.5, 15.5 15 M18 6.5 C 21 9.5, 21 14.5, 18 17.5", []),
+    # simulation and bench tools
+    "flow":   ("M2 12.5 C 5 7.5, 14 6.5, 22 11 C 14 13.5, 6 14.5, 2 12.5 Z M2 6 C 8 3.5, 15 3.5, 22 6 M2 18.5 C 8 21, 15 21, 22 18", []),
+    "airfoil": ("M2 13 C 4 8, 13 7.5, 22 11.5 C 13 13, 5 14.5, 2 13 Z M2 13 L22 11.5", []),
+    "thermo": ("M10 4 A2 2 0 0 1 14 4 V14.5 A4 4 0 1 1 10 14.5 Z M12 9 V17 M17 6 H20 M17 9.5 H20 M17 13 H20", [(12, 17.5)]),
+    "quad":   ("M9 9 H15 V15 H9 Z M9 9 L5.5 5.5 M15 9 L18.5 5.5 M9 15 L5.5 18.5 M15 15 L18.5 18.5 "
+               "M2.5 5.5 H8.5 M15.5 5.5 H21.5 M2.5 18.5 H8.5 M15.5 18.5 H21.5", []),
+    "scope":  ("M2.5 4 H21.5 V17 H2.5 Z M5 13 C 7 6, 9 6, 11 10.5 C 13 15, 15 15, 19 8 M7 20.5 H17 M12 17 V20.5", []),
+    "logic":  ("M2 6 H6 V3.5 H10 V6 H14 V3.5 H22 M2 13 H4 V10.5 H9 V13 H12 V10.5 H15 V13 H22 M2 20 H8 V17.5 H11 V20 H18 V17.5 H22", []),
     # headers for the bottom row
     "braces": ("M9 3.5 C 6 3.5, 7 9, 4 12 C 7 15, 6 20.5, 9 20.5 M15 3.5 C 18 3.5, 17 9, 20 12 C 17 15, 18 20.5, 15 20.5", []),
     "bars":   ("M3 20.5 H21 M6 20.5 V12 M10.5 20.5 V5 M15 20.5 V9 M19.5 20.5 V14", []),
@@ -103,14 +111,18 @@ DRAW = {
 
 # (title, header drawing, items); an item is ("logo", icon key, label) or ("draw", glyph key, label)
 TILES = [
-    ("Mechanical and 3D", "cube",
+    ("Mechanical and CAD", "cube",
      [("logo", "autodesk", "Fusion 360"), ("logo", "dassaultsystemes", "SolidWorks"), ("logo", "freecad", "FreeCAD"),
       ("logo", "openscad", "OpenSCAD"), ("logo", "blender", "Blender"), ("logo", "bambulab", "Bambu P1S"),
-      ("draw", "gear", "Gear trains|planetary · cycloidal"), ("draw", "fea", "FEA|CalculiX"), ("draw", "mesh", "Meshing|gmsh")]),
+      ("draw", "gear", "Gear trains|planetary · cycloidal"), ("draw", "dogbone", "Tensile|Instron")]),
+    ("Simulation", "flow",
+     [("logo", "ansys", "ANSYS Fluent|CFD"), ("logo", "ansys", "ANSYS|thermal"), ("logo", "dassaultsystemes", "SolidWorks|flow · thermal"),
+      ("logo", "autodesk", "Fusion 360|CFD · thermal"), ("draw", "flow", "OpenFOAM|CFD"), ("draw", "airfoil", "XFLR5 · XFOIL|airfoils"),
+      ("draw", "fea", "CalculiX|FEA"), ("draw", "mesh", "gmsh|meshing"), ("draw", "quad", "Flight dynamics|quadrotor sim")]),
     ("Electronics and PCB", "chip",
-     [("logo", "kicad", "KiCad"), ("draw", "skidl", "SKiDL|netlists in code"), ("logo", "ltspice", "LTspice"),
-      ("draw", "sim", "ngspice"), ("draw", "layers", "4-layer PCB"), ("draw", "opamp", "Analogue|front ends"),
-      ("draw", "power", "Power|stages"), ("draw", "iron", "SMD|soldering")]),
+     [("logo", "kicad", "KiCad"), ("draw", "skidl", "SKiDL|netlists in code"), ("logo", "ltspice", "SPICE|LTspice · ngspice"),
+      ("draw", "layers", "4-layer PCB"), ("draw", "opamp", "Analogue|front ends"), ("draw", "power", "Power|stages"),
+      ("draw", "iron", "SMD|soldering"), ("draw", "scope", "Oscilloscope"), ("draw", "logic", "Logic|analyser")]),
     ("Embedded firmware", "code",
      [("logo", "c", "C"), ("logo", "cplusplus", "C++"), ("draw", "rtos", "FreeRTOS"),
       ("logo", "espressif", "ESP32-S3"), ("logo", "raspberrypi", "RP2040"), ("logo", "raspberrypi", "Pi 5"),
@@ -122,23 +134,19 @@ TILES = [
     ("Biomedical engineering", "pulse",
      [("draw", "emg", "sEMG|analogue front end"), ("draw", "ppg", "PPG|capillary refill"), ("draw", "eit", "EIT|16-ch tomography"),
       ("draw", "wifi", "Wi-Fi CSI|contactless sensing"), ("draw", "eye", "Conjunctival|pallor imaging"), ("draw", "helix", "Peptide–HLA|protein models"),
-      ("draw", "flask", "Aseptic|cell culture"), ("draw", "pipette", "Cell|passaging"), ("draw", "dogbone", "Instron|tensile testing")]),
+      ("draw", "flask", "Aseptic|cell culture"), ("draw", "pipette", "Cell|passaging"), ("draw", "thermo", "Clinical|healthcare assistant")]),
     ("Evaluation and statistics", "errbar",
      [("draw", "boot", "Bootstrap|95% CIs"), ("draw", "roc", "DeLong|AUROC test"), ("draw", "calib", "Calibration|ECE · Brier"),
       ("draw", "hl", "Hosmer–|Lemeshow"), ("draw", "bland", "Bland–Altman|agreement"), ("draw", "dca", "Decision|curve analysis"),
       ("draw", "folds", "Grouped|cross-validation"), ("draw", "leak", "Leakage|audits"), ("draw", "epist", "Epistemic|uncertainty · OOD")]),
-    ("Languages", "braces",
-     [("logo", "python", "Python"), ("logo", "c", "C"), ("logo", "cplusplus", "C++"),
-      ("logo", "swift", "Swift"), ("logo", "javascript", "JavaScript"), ("draw", "matlab", "MATLAB"),
-      ("draw", "sql", "SQL"), ("logo", "html5", "HTML"), ("logo", "css3", "CSS")]),
-    ("Data and science", "bars",
-     [("logo", "numpy", "NumPy"), ("logo", "scipy", "SciPy"), ("logo", "pandas", "pandas"),
-      ("draw", "plot", "Matplotlib"), ("logo", "jupyter", "Jupyter"), ("logo", "latex", "LaTeX"),
-      ("logo", "kaggle", "Kaggle|bronze medal")]),
+    ("Languages and data", "braces",
+     [("logo", "python", "Python"), ("logo", "swift", "Swift"), ("logo", "javascript", "JavaScript"),
+      ("draw", "matlab", "MATLAB"), ("draw", "sql", "SQL"), ("logo", "numpy", "NumPy"),
+      ("logo", "scipy", "SciPy"), ("logo", "pandas", "pandas"), ("logo", "jupyter", "Jupyter")]),
     ("Software and tooling", "term",
      [("logo", "git", "Git"), ("logo", "githubactions", "GitHub|Actions"), ("logo", "docker", "Docker"),
       ("logo", "linux", "Linux"), ("logo", "fastapi", "FastAPI"), ("logo", "apple", "SwiftUI|HealthKit"),
-      ("logo", "tensorflow", "TensorFlow.js"), ("draw", "audio", "Web Audio|API")]),
+      ("logo", "tensorflow", "TensorFlow.js"), ("logo", "html5", "HTML · CSS"), ("logo", "latex", "LaTeX")]),
 ]
 
 n_items = sum(len(t[2]) for t in TILES)
@@ -173,7 +181,7 @@ def drawing(key, x, y, size, delay, accent):
 
 out: list[str] = []
 add = out.append
-add(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" role="img" aria-label="Skills in nine groups: mechanical and 3D design, electronics and PCB, embedded firmware, machine learning and vision, biomedical and lab, evaluation, languages, data and science, software and tooling">
+add(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" role="img" aria-label="Skills in nine groups: mechanical and CAD, simulation (CFD, thermal, FEA), electronics and PCB, embedded firmware, machine learning and vision, biomedical engineering, evaluation and statistics, languages and data, software and tooling">
   <defs>
     <radialGradient id="auraG" cx="0.04" cy="0" r="0.5"><stop offset="0" stop-color="#10b981" stop-opacity="0.07"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
     <radialGradient id="auraV" cx="0.98" cy="1" r="0.55"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.08"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
