@@ -67,8 +67,8 @@ def embed(svg: str, extra: str = "") -> str:
     css = font_face_css(svg, extra)
     css += "\n      text { font-variant-numeric: lining-nums !important; font-feature-settings: \"lnum\" 1, \"kern\" 1 !important; }"
     # ambient motion shared by every card: the green and violet glows drift very slowly
-    css += ("\n      .auraA { }"
-            "\n      .auraB { }"
+    css += ("\n      .auraA { animation: auraA 22s ease-in-out infinite alternate; }"
+            "\n      .auraB { animation: auraB 26s ease-in-out infinite alternate; }"
             "\n      @keyframes auraA { from { opacity: .55 } to { opacity: 1 } }"
             "\n      @keyframes auraB { from { opacity: 1 } to { opacity: .5 } }"
             "\n      @media (prefers-reduced-motion: reduce) { .auraA, .auraB { animation: none } }")

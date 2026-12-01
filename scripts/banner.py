@@ -349,7 +349,7 @@ _r.seed(11)
 MOTES = "".join(
     f'  <circle class="mote" cx="{_r.uniform(.04, .96) * W:.0f}" cy="{_r.uniform(.35, .98) * H:.0f}" r="{_r.uniform(1, 2.4):.1f}" '
     f'fill="{_r.choice([ACCENT_G, ACCENT_T, ACCENT_V])}" style="--o:{_r.uniform(.18, .4):.2f};animation-duration:{_r.uniform(16, 28):.1f}s;animation-delay:{-_r.uniform(0, 28):.1f}s"/>\n'
-    for _ in range(0))
+    for _ in range(7))
 NX0, NX1, NSHIFT = (26, 400, 80) if PHONE else (54, 600, 120)
 _clip = '<text x="{x}" y="{y}" font-family="{f}" font-size="74" font-weight="700" letter-spacing="1">{t}</text>'
 NAME_CLIP = ("".join(_clip.format(x=26, y=y, f=SERIF, t=t) for t, y in [("Paing", 132), ("Hein Htet", 214)]) if PHONE
@@ -361,7 +361,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#11161f"/></linearGradient>
     <radialGradient id="auraG" cx="0.08" cy="0.05" r="0.6"><stop offset="0" stop-color="#10b981" stop-opacity="0.16"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
     <radialGradient id="auraV" cx="0.95" cy="0.95" r="0.6"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.2"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="name" gradientUnits="userSpaceOnUse" x1="{NX0}" y1="0" x2="{NX1}" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.55" stop-color="#e6edf3"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
+    <linearGradient id="name" gradientUnits="userSpaceOnUse" x1="{NX0}" y1="0" x2="{NX1}" y2="0" spreadMethod="reflect"><animateTransform attributeName="gradientTransform" type="translate" values="0 0; {NSHIFT} 0; 0 0" dur="24s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.55" stop-color="#e6edf3"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
     <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="1130" y2="0">
       <stop offset="0" stop-color="{ACCENT_G}"/><stop offset="0.5" stop-color="{ACCENT_T}"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
     <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="96" y2="0"><stop offset="0" stop-color="{ACCENT_G}"/><stop offset="1" stop-color="{ACCENT_V}"/></linearGradient>
@@ -374,7 +374,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .rise {{ opacity: 0; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) forwards; }}
       .eyebrow {{ font: 600 16px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
       .name {{ font: 700 74px {SERIF}; fill: url(#name); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%;
-               animation: fadeTo 1.1s ease-out forwards, hop .9s cubic-bezier(.3,1.6,.5,1) both; }}
+               animation: fadeTo 1.1s ease-out forwards, hop .9s cubic-bezier(.3,1.6,.5,1) both, ripple 14s ease-in-out infinite; }}
       .nameStroke {{ font: 700 74px {SERIF}; fill: none; stroke: url(#name); stroke-width: 1.1;
                      stroke-dasharray: 520; stroke-dashoffset: 520;
                      animation: draw 2.5s cubic-bezier(.45,.05,.25,1) .2s forwards, strokeOut .6s ease-out 2.2s forwards; }}
@@ -382,7 +382,7 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
       .credV {{ font: 700 23px {SERIF}; fill: #e6edf3; }}
       .pCredL {{ font: 500 15px {SANS}; letter-spacing: 2px; fill: #7d8590; }}
       .credL {{ font: 500 13.5px {SANS}; letter-spacing: 2.5px; fill: #7d8590; }}
-      .dot {{ fill: {ACCENT_V}; transform-box: fill-box; transform-origin: center;  }}
+      .dot {{ fill: {ACCENT_V}; transform-box: fill-box; transform-origin: center; animation: twinkle 9s ease-in-out infinite; }}
       .spark {{ fill: #e6edf3; opacity: 0; animation: spark {LOOP_S}s cubic-bezier(.2,.7,.3,1) infinite; }}
       .beatRing {{ fill: none; stroke: {ACCENT_G}; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring {LOOP_S}s ease-out infinite; }}
       .mote {{ opacity: 0; animation: mote linear infinite; }}
