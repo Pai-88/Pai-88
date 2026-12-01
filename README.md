@@ -13,6 +13,8 @@
   <a href="https://www.kaggle.com/painghtetsw"><img src="https://img.shields.io/badge/Kaggle-0d0d0d?style=for-the-badge&logo=kaggle&logoColor=34D399" alt="Kaggle"></a>
   <a href="https://doi.org/10.5281/zenodo.22782147"><img src="https://img.shields.io/badge/Preprint-0d0d0d?style=for-the-badge&logo=zenodo&logoColor=34D399" alt="Preprint on Zenodo"></a></p>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" width="100%" alt="Skills. Mechanical and 3D design: Fusion 360, SolidWorks, Blender, 3D printing. Electronics and PCB: KiCad, SKiDL, LTspice, ngspice, SMD soldering. Embedded firmware: C++, ESP32-S3, RP2040, PlatformIO, FreeRTOS. Machine learning and vision: PyTorch, scikit-learn, OpenCV, ONNX Runtime, CoreML, MediaPipe. Biomedical signals and lab: EMG, PPG, impedance; aseptic technique, cell passaging, Instron tensile testing. Evaluation: bootstrap CIs, DeLong, calibration, Bland-Altman, grouped CV. Languages: Python, C, C++, Swift, JavaScript, MATLAB, SQL."></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>
 
 <h2 align="center">Research</h2>
@@ -64,10 +66,6 @@
 | [**tt-scout**](https://github.com/Pai-88/tt-scout) | Table tennis match analysis from one phone video: points, winners, and 3D shot speeds with error bars, calibrated from the table itself. | |
 | [**watch-sentinel**](https://github.com/Pai-88/watch-sentinel) | Illness early-warning from Apple Watch data against a personal robust baseline, with a SwiftUI HealthKit exporter. | Validated on synthetic data so far |
 | [**wave-lab-analyzer**](https://github.com/Pai-88/wave-lab-analyzer) | Real-time harmonic analyser in the browser. [Live demo](https://paingheinhtet.com/wave-lab-analyzer/live.html). | Live |
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" width="100%" alt="Skills. Mechanical and 3D design: Fusion 360, SolidWorks, Blender, 3D printing. Electronics and PCB: KiCad, SKiDL, LTspice, ngspice, SMD soldering. Embedded firmware: C++, ESP32-S3, RP2040, PlatformIO, FreeRTOS. Machine learning and vision: PyTorch, scikit-learn, OpenCV, ONNX Runtime, CoreML, MediaPipe. Biomedical signals and lab: EMG, PPG, impedance; aseptic technique, cell passaging, Instron tensile testing. Evaluation: bootstrap CIs, DeLong, calibration, Bland-Altman, grouped CV. Languages: Python, C, C++, Swift, JavaScript, MATLAB, SQL."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>
 
