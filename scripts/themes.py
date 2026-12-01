@@ -38,6 +38,8 @@ DARK_TO_LIGHT = {
     "#11161f": "#f6f8fa",
     "#0e4429": "#9be9a8",  # heatmap ramp (GitHub light greens)
     "#11744f": "#40c463",
+    "#1a212b": "#f6f8fa",  # tile gradient
+    "#141a22": "#eef1f4",
     "#c9d1d9": "#424a53",  # secondary text
     "#2dd4bf": "#0d9488",  # teal mid-accent
     "#2fd0b0": "#0f9b7a",

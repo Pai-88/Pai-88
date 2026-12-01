@@ -128,8 +128,9 @@ def at(frac):  # absolute animation-delay so a looping effect fires as the pulse
 
 
 # ── SVG ─────────────────────────────────────────────────────────────────────────
-SERIF = "Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif"
-SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif"
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from fonts import SERIF, SANS, embed  # noqa: E402
 
 parts: list[str] = []
 add = parts.append
@@ -150,14 +151,14 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
     <style>
       .frame {{ fill: none; stroke: #30363d; }}
       .rise {{ opacity: 0; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) forwards; }}
-      .eyebrow {{ font: 600 12px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
+      .eyebrow {{ font: 600 13.5px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
       .name {{ font: 700 62px {SERIF}; letter-spacing: 1px; fill: url(#name); opacity: 0; animation: fadeTo 1.1s ease-out 2.1s forwards; }}
       .nameStroke {{ font: 700 62px {SERIF}; letter-spacing: 1px; fill: none; stroke: url(#name); stroke-width: 1.1;
                      stroke-dasharray: 520; stroke-dashoffset: 520;
                      animation: draw 2.5s cubic-bezier(.45,.05,.25,1) .2s forwards, strokeOut 1s ease-out 2.7s forwards; }}
-      .tag {{ font: italic 400 21px {SERIF}; fill: #9198a1; }}
-      .credV {{ font: 600 17px {SERIF}; fill: #e6edf3; }}
-      .credL {{ font: 500 10.5px {SANS}; letter-spacing: 3px; fill: #7d8590; }}
+      .tag {{ font: italic 400 22px {SERIF}; fill: #9198a1; }}
+      .credV {{ font: 700 19px {SERIF}; fill: #e6edf3; }}
+      .credL {{ font: 500 12px {SANS}; letter-spacing: 2.5px; fill: #7d8590; }}
       .dot {{ fill: {ACCENT_V}; }}
       .ghost {{ fill: none; stroke: #21262d; stroke-width: 1; }}
       .sig {{ fill: none; stroke: url(#line); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
@@ -182,8 +183,8 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
               animation: pop .6s cubic-bezier(.2,.8,.2,1.4) forwards, breathe 2.8s ease-in-out infinite; }}
       .resFire {{ fill: none; stroke: {ACCENT_V}; stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center;
                   animation: ring {LOOP_S}s ease-out infinite; }}
-      .stage {{ font: 600 10.5px {SANS}; letter-spacing: 4px; fill: #6e7681; }}
-      .num {{ font: italic 600 13px {SERIF}; fill: #9198a1; }}
+      .stage {{ font: 600 12.5px {SANS}; letter-spacing: 4px; fill: #6e7681; }}
+      .num {{ font: italic 400 15px {SERIF}; fill: #9198a1; }}
       .stageFire {{ animation: lit {LOOP_S}s ease-out infinite; }}
       .tick {{ stroke: #30363d; stroke-width: 1; }}
       .glint {{ animation: glint 7s ease-in-out 3.3s infinite; transform: translateX(-300px); }}
@@ -301,5 +302,5 @@ for x in (310, 560, 850):
 add("</svg>\n")
 
 out = pathlib.Path(__file__).resolve().parent.parent / "assets" / "banner-dark.svg"
-out.write_text("".join(parts))
+out.write_text(embed("".join(parts)))
 print(f"wrote {out}  ({len(''.join(parts)) // 1024} KB)")

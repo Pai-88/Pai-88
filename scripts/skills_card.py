@@ -25,8 +25,9 @@ TOP = 112
 STRIP_Y = TOP + 2 * TILE_H + GAP + 40
 H = STRIP_Y + 120
 
-SERIF = "Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif"
-SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif"
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from fonts import SERIF, SANS, embed  # noqa: E402
 ACCENTS = ["#34d399", "#2fd0b0", "#2dd4bf", "#7dd3fc", "#a5b4fc", "#a78bfa"]
 INK = "#9198a1"          # resting colour of every logo and drawing
 LOOP = 24.0              # seconds for the highlight to visit every item once
@@ -120,14 +121,16 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
     <radialGradient id="auraG" cx="0.04" cy="0" r="0.5"><stop offset="0" stop-color="#10b981" stop-opacity="0.07"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
     <radialGradient id="auraV" cx="0.98" cy="1" r="0.55"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.08"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
     <linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d399"/><stop offset="0.5" stop-color="#e6edf3"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <linearGradient id="tileG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a212b"/><stop offset="1" stop-color="#141a22"/></linearGradient>
+    <linearGradient id="hi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
     <style>
       .frame {{ fill: none; stroke: #30363d; }}
-      .eyebrow {{ font: 600 12px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
+      .eyebrow {{ font: 600 13.5px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
       .head {{ font: 700 30px {SERIF}; fill: url(#title); }}
-      .tile {{ fill: #161b22; stroke: #30363d; }}
-      .tTitle {{ font: 700 18px {SERIF}; fill: #e6edf3; }}
-      .lab {{ font: 500 10.5px {SANS}; fill: #7d8590; letter-spacing: .3px; }}
-      .stripL {{ font: 600 11px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
+      .tile {{ fill: url(#tileG); stroke: #30363d; }}
+      .tTitle {{ font: 700 19px {SERIF}; fill: #e6edf3; }}
+      .lab {{ font: 500 12px {SANS}; fill: #7d8590; }}
+      .stripL {{ font: 600 12.5px {SANS}; letter-spacing: 5px; fill: #7d8590; }}
       .rise {{ opacity: 0; animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }}
       .head-ico path {{ fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
                         stroke-dasharray: 120; stroke-dashoffset: 120; animation: drawIn 1.4s ease-out forwards; animation-delay: inherit; }}
@@ -180,6 +183,7 @@ for i, (title, head, items) in enumerate(TILES):
         cells.append(f'<text class="lab" x="{cx:.1f}" y="{y + 132}" text-anchor="middle">{escape(label)}</text>')
     add(f'''  <g class="rise" style="animation-delay:{d:.2f}s">
     <rect class="tile" x="{x:.1f}" y="{y}" width="{TILE_W:.1f}" height="{TILE_H}" rx="10"/>
+    <rect x="{x + 10:.1f}" y="{y + .5}" width="{TILE_W - 20:.1f}" height="1" fill="url(#hi)"/>
     <line x1="{x + 22:.1f}" y1="{y + .5}" x2="{x + 72:.1f}" y2="{y + .5}" stroke="{acc}" stroke-width="2" stroke-linecap="round"/>
     {head_svg}
     <text class="tTitle" x="{x + 58:.1f}" y="{y + 40}">{escape(title)}</text>
@@ -198,5 +202,5 @@ for k, (key, label) in enumerate(STRIP):
 add("  </g>\n</svg>\n")
 
 dest = HERE.parent / "assets" / "skills-dark.svg"
-dest.write_text("".join(out))
+dest.write_text(embed("".join(out)))
 print(f"wrote {dest} ({dest.stat().st_size // 1024} KB, {n_items} items, highlight step {step:.2f}s)")

@@ -15,7 +15,11 @@ import os
 import random
 import sys
 import urllib.request
+import pathlib
 from xml.sax.saxutils import escape
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fonts import SERIF, SANS, embed  # noqa: E402
 
 API = "https://api.github.com/graphql"
 
@@ -163,16 +167,16 @@ def render(created_year: int, weeks: list, days: dict[str, int]) -> str:
     <radialGradient id="auraV" cx="0.9" cy="0.95" r="0.6"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.18"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="numClip"><text x="600" y="150" text-anchor="middle" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif" font-size="88" font-weight="700">{total_all:,}</text></clipPath>
+    <clipPath id="numClip"><text x="600" y="150" text-anchor="middle" font-family="{SERIF}" font-size="88" font-weight="700">{total_all:,}</text></clipPath>
     <style>
       .frame {{ fill: none; stroke: #30363d; }}
-      .eyebrow {{ font: 500 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 7px; fill: #9198a1; }}
-      .big {{ font: 700 88px Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif; fill: url(#accent); }}
-      .since {{ font: italic 18px Didot, 'Bodoni 72', Georgia, serif; fill: #34d399; }}
-      .val {{ font: 600 32px Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif; fill: #e6edf3; }}
-      .lab {{ font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 4px; fill: #7d8590; }}
+      .eyebrow {{ font: 500 14px {SANS}; letter-spacing: 7px; fill: #9198a1; }}
+      .big {{ font: 700 88px {SERIF}; fill: url(#accent); }}
+      .since {{ font: italic 18px {SERIF}; fill: #34d399; }}
+      .val {{ font: 700 32px Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif; fill: #e6edf3; }}
+      .lab {{ font: 500 12.5px {SANS}; letter-spacing: 3.5px; fill: #7d8590; }}
       .sep {{ stroke: #30363d; }}
-      .small {{ font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 2px; fill: #6e7681; }}
+      .small {{ font: 500 12px {SANS}; letter-spacing: 2px; fill: #6e7681; }}
       .rise {{ opacity: 0; animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }}
       .c {{ opacity: 0; animation: pop .5s ease-out forwards; transform-box: fill-box; transform-origin: center; }}
       .hot {{ animation: pop .5s ease-out forwards, glow 3s ease-in-out 4s infinite; }}
@@ -222,7 +226,7 @@ def main():
     from themes import to_light
 
     data = fake() if a.fake else fetch(a.user, os.environ["GITHUB_TOKEN"])
-    svg = render(*data)
+    svg = embed(render(*data))
     os.makedirs(a.out_dir, exist_ok=True)
     for name, body in (("contributions-dark.svg", svg), ("contributions-light.svg", to_light(svg))):
         path = os.path.join(a.out_dir, name)
