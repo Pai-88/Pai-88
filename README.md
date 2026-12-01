@@ -1,7 +1,7 @@
 <a href="https://paingheinhtet.com"><img src="assets/banner.svg" width="100%" alt="Paing Hein Htet: clinical machine learning, embedded firmware and PCB design"></a>
 
 <p align="center">
-  <a href="https://paingheinhtet.com"><img src="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&weight=600&size=26&duration=3200&pause=1000&color=D4AF37&center=true&vCenter=true&width=640&lines=Machine+learning+for+clinical+data;Embedded+firmware+%26+PCB+design;MEng+Biomedical+Engineering+%C2%B7+UCL" alt="Clinical ML, embedded firmware and PCB design"></a>
+  <a href="https://paingheinhtet.com"><img src="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&weight=600&size=26&duration=3200&pause=1000&color=C9CED6&center=true&vCenter=true&width=640&lines=Machine+learning+for+clinical+data;Embedded+firmware+%26+PCB+design;MEng+Biomedical+Engineering+%C2%B7+UCL" alt="Clinical ML, embedded firmware and PCB design"></a>
 </p>
 
 <p align="center">
@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/paing-hein-htet-3115b4373"><img src="https://img.shields.io/badge/LinkedIn-0d0d0d?style=for-the-badge&logo=linkedin&logoColor=D4AF37" alt="LinkedIn"></a>
-  <a href="https://doi.org/10.5281/zenodo.22782147"><img src="https://img.shields.io/badge/Preprint-0d0d0d?style=for-the-badge&logo=zenodo&logoColor=D4AF37" alt="Preprint on Zenodo"></a></p>
+  <a href="https://www.linkedin.com/in/paing-hein-htet-3115b4373"><img src="https://img.shields.io/badge/LinkedIn-0d0d0d?style=for-the-badge&logo=linkedin&logoColor=C9CED6" alt="LinkedIn"></a>
+  <a href="https://doi.org/10.5281/zenodo.22782147"><img src="https://img.shields.io/badge/Preprint-0d0d0d?style=for-the-badge&logo=zenodo&logoColor=C9CED6" alt="Preprint on Zenodo"></a></p>
 
 <img src="assets/divider.svg" width="100%" alt="">
 
@@ -51,46 +51,46 @@
 <h2 align="center">Toolbox</h2>
 
 <p align="center"><sub>LANGUAGES</sub><br>
-  <img src="https://img.shields.io/badge/Python-0d0d0d?style=for-the-badge&logo=python&logoColor=D4AF37" alt="Python">
-  <img src="https://img.shields.io/badge/C++-0d0d0d?style=for-the-badge&logo=cplusplus&logoColor=D4AF37" alt="C++">
-  <img src="https://img.shields.io/badge/C-0d0d0d?style=for-the-badge&logo=c&logoColor=D4AF37" alt="C">
-  <img src="https://img.shields.io/badge/Swift-0d0d0d?style=for-the-badge&logo=swift&logoColor=D4AF37" alt="Swift">
-  <img src="https://img.shields.io/badge/JavaScript-0d0d0d?style=for-the-badge&logo=javascript&logoColor=D4AF37" alt="JavaScript">
-  <img src="https://img.shields.io/badge/LaTeX-0d0d0d?style=for-the-badge&logo=latex&logoColor=D4AF37" alt="LaTeX">
+  <img src="https://img.shields.io/badge/Python-0d0d0d?style=for-the-badge&logo=python&logoColor=C9CED6" alt="Python">
+  <img src="https://img.shields.io/badge/C++-0d0d0d?style=for-the-badge&logo=cplusplus&logoColor=C9CED6" alt="C++">
+  <img src="https://img.shields.io/badge/C-0d0d0d?style=for-the-badge&logo=c&logoColor=C9CED6" alt="C">
+  <img src="https://img.shields.io/badge/Swift-0d0d0d?style=for-the-badge&logo=swift&logoColor=C9CED6" alt="Swift">
+  <img src="https://img.shields.io/badge/JavaScript-0d0d0d?style=for-the-badge&logo=javascript&logoColor=C9CED6" alt="JavaScript">
+  <img src="https://img.shields.io/badge/LaTeX-0d0d0d?style=for-the-badge&logo=latex&logoColor=C9CED6" alt="LaTeX">
 </p>
 
 <p align="center"><sub>MACHINE LEARNING AND VISION</sub><br>
-  <img src="https://img.shields.io/badge/PyTorch-0d0d0d?style=for-the-badge&logo=pytorch&logoColor=D4AF37" alt="PyTorch">
-  <img src="https://img.shields.io/badge/scikit--learn-0d0d0d?style=for-the-badge&logo=scikitlearn&logoColor=D4AF37" alt="scikit-learn">
-  <img src="https://img.shields.io/badge/OpenCV-0d0d0d?style=for-the-badge&logo=opencv&logoColor=D4AF37" alt="OpenCV">
-  <img src="https://img.shields.io/badge/MediaPipe-0d0d0d?style=for-the-badge&logo=mediapipe&logoColor=D4AF37" alt="MediaPipe">
-  <img src="https://img.shields.io/badge/ONNX_Runtime-0d0d0d?style=for-the-badge&logo=onnx&logoColor=D4AF37" alt="ONNX Runtime">
-  <img src="https://img.shields.io/badge/NumPy-0d0d0d?style=for-the-badge&logo=numpy&logoColor=D4AF37" alt="NumPy">
-  <img src="https://img.shields.io/badge/SciPy-0d0d0d?style=for-the-badge&logo=scipy&logoColor=D4AF37" alt="SciPy">
-  <img src="https://img.shields.io/badge/pandas-0d0d0d?style=for-the-badge&logo=pandas&logoColor=D4AF37" alt="pandas">
-  <img src="https://img.shields.io/badge/Matplotlib-0d0d0d?style=for-the-badge&logoColor=D4AF37" alt="Matplotlib">
-  <img src="https://img.shields.io/badge/Jupyter-0d0d0d?style=for-the-badge&logo=jupyter&logoColor=D4AF37" alt="Jupyter">
+  <img src="https://img.shields.io/badge/PyTorch-0d0d0d?style=for-the-badge&logo=pytorch&logoColor=C9CED6" alt="PyTorch">
+  <img src="https://img.shields.io/badge/scikit--learn-0d0d0d?style=for-the-badge&logo=scikitlearn&logoColor=C9CED6" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/OpenCV-0d0d0d?style=for-the-badge&logo=opencv&logoColor=C9CED6" alt="OpenCV">
+  <img src="https://img.shields.io/badge/MediaPipe-0d0d0d?style=for-the-badge&logo=mediapipe&logoColor=C9CED6" alt="MediaPipe">
+  <img src="https://img.shields.io/badge/ONNX_Runtime-0d0d0d?style=for-the-badge&logo=onnx&logoColor=C9CED6" alt="ONNX Runtime">
+  <img src="https://img.shields.io/badge/NumPy-0d0d0d?style=for-the-badge&logo=numpy&logoColor=C9CED6" alt="NumPy">
+  <img src="https://img.shields.io/badge/SciPy-0d0d0d?style=for-the-badge&logo=scipy&logoColor=C9CED6" alt="SciPy">
+  <img src="https://img.shields.io/badge/pandas-0d0d0d?style=for-the-badge&logo=pandas&logoColor=C9CED6" alt="pandas">
+  <img src="https://img.shields.io/badge/Matplotlib-0d0d0d?style=for-the-badge&logoColor=C9CED6" alt="Matplotlib">
+  <img src="https://img.shields.io/badge/Jupyter-0d0d0d?style=for-the-badge&logo=jupyter&logoColor=C9CED6" alt="Jupyter">
 </p>
 
 <p align="center"><sub>EMBEDDED AND HARDWARE</sub><br>
-  <img src="https://img.shields.io/badge/ESP32--S3-0d0d0d?style=for-the-badge&logo=espressif&logoColor=D4AF37" alt="ESP32-S3">
-  <img src="https://img.shields.io/badge/RP2040-0d0d0d?style=for-the-badge&logo=raspberrypi&logoColor=D4AF37" alt="RP2040">
-  <img src="https://img.shields.io/badge/Raspberry_Pi_5-0d0d0d?style=for-the-badge&logo=raspberrypi&logoColor=D4AF37" alt="Raspberry Pi 5">
-  <img src="https://img.shields.io/badge/PlatformIO-0d0d0d?style=for-the-badge&logo=platformio&logoColor=D4AF37" alt="PlatformIO">
-  <img src="https://img.shields.io/badge/Arduino-0d0d0d?style=for-the-badge&logo=arduino&logoColor=D4AF37" alt="Arduino">
-  <img src="https://img.shields.io/badge/FreeRTOS-0d0d0d?style=for-the-badge&logoColor=D4AF37" alt="FreeRTOS">
-  <img src="https://img.shields.io/badge/KiCad-0d0d0d?style=for-the-badge&logo=kicad&logoColor=D4AF37" alt="KiCad">
-  <img src="https://img.shields.io/badge/3D_Printing-0d0d0d?style=for-the-badge&logo=prusa3d&logoColor=D4AF37" alt="3D printing">
+  <img src="https://img.shields.io/badge/ESP32--S3-0d0d0d?style=for-the-badge&logo=espressif&logoColor=C9CED6" alt="ESP32-S3">
+  <img src="https://img.shields.io/badge/RP2040-0d0d0d?style=for-the-badge&logo=raspberrypi&logoColor=C9CED6" alt="RP2040">
+  <img src="https://img.shields.io/badge/Raspberry_Pi_5-0d0d0d?style=for-the-badge&logo=raspberrypi&logoColor=C9CED6" alt="Raspberry Pi 5">
+  <img src="https://img.shields.io/badge/PlatformIO-0d0d0d?style=for-the-badge&logo=platformio&logoColor=C9CED6" alt="PlatformIO">
+  <img src="https://img.shields.io/badge/Arduino-0d0d0d?style=for-the-badge&logo=arduino&logoColor=C9CED6" alt="Arduino">
+  <img src="https://img.shields.io/badge/FreeRTOS-0d0d0d?style=for-the-badge&logoColor=C9CED6" alt="FreeRTOS">
+  <img src="https://img.shields.io/badge/KiCad-0d0d0d?style=for-the-badge&logo=kicad&logoColor=C9CED6" alt="KiCad">
+  <img src="https://img.shields.io/badge/3D_Printing-0d0d0d?style=for-the-badge&logo=prusa3d&logoColor=C9CED6" alt="3D printing">
 </p>
 
 <p align="center"><sub>SOFTWARE AND DEVOPS</sub><br>
-  <img src="https://img.shields.io/badge/FastAPI-0d0d0d?style=for-the-badge&logo=fastapi&logoColor=D4AF37" alt="FastAPI">
-  <img src="https://img.shields.io/badge/SwiftUI_·_HealthKit-0d0d0d?style=for-the-badge&logo=apple&logoColor=D4AF37" alt="SwiftUI and HealthKit">
-  <img src="https://img.shields.io/badge/Docker-0d0d0d?style=for-the-badge&logo=docker&logoColor=D4AF37" alt="Docker">
-  <img src="https://img.shields.io/badge/GitHub_Actions-0d0d0d?style=for-the-badge&logo=githubactions&logoColor=D4AF37" alt="GitHub Actions">
-  <img src="https://img.shields.io/badge/pytest-0d0d0d?style=for-the-badge&logo=pytest&logoColor=D4AF37" alt="pytest">
-  <img src="https://img.shields.io/badge/Linux-0d0d0d?style=for-the-badge&logo=linux&logoColor=D4AF37" alt="Linux">
-  <img src="https://img.shields.io/badge/Git-0d0d0d?style=for-the-badge&logo=git&logoColor=D4AF37" alt="Git">
+  <img src="https://img.shields.io/badge/FastAPI-0d0d0d?style=for-the-badge&logo=fastapi&logoColor=C9CED6" alt="FastAPI">
+  <img src="https://img.shields.io/badge/SwiftUI_·_HealthKit-0d0d0d?style=for-the-badge&logo=apple&logoColor=C9CED6" alt="SwiftUI and HealthKit">
+  <img src="https://img.shields.io/badge/Docker-0d0d0d?style=for-the-badge&logo=docker&logoColor=C9CED6" alt="Docker">
+  <img src="https://img.shields.io/badge/GitHub_Actions-0d0d0d?style=for-the-badge&logo=githubactions&logoColor=C9CED6" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/pytest-0d0d0d?style=for-the-badge&logo=pytest&logoColor=C9CED6" alt="pytest">
+  <img src="https://img.shields.io/badge/Linux-0d0d0d?style=for-the-badge&logo=linux&logoColor=C9CED6" alt="Linux">
+  <img src="https://img.shields.io/badge/Git-0d0d0d?style=for-the-badge&logo=git&logoColor=C9CED6" alt="Git">
 </p>
 
 <img src="assets/divider.svg" width="100%" alt="">
@@ -100,8 +100,8 @@
 <img src="https://raw.githubusercontent.com/Pai-88/pai-88/output/contributions.svg" width="100%" alt="Contribution totals, streaks and heatmap">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake-gold-dark.svg">
-  <img src="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake-gold-light.svg" width="100%" alt="Snake eating the contribution graph">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake-mono-dark.svg">
+  <img src="https://raw.githubusercontent.com/Pai-88/pai-88/output/github-snake-mono-light.svg" width="100%" alt="Snake eating the contribution graph">
 </picture>
 
 <img src="assets/divider.svg" width="100%" alt="">

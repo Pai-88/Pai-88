@@ -1,4 +1,4 @@
-"""Render a black-and-gold contributions card (SVG) from the GitHub GraphQL API.
+"""Render a black-and-silver contributions card (SVG) from the GitHub GraphQL API.
 
 Usage:
     GITHUB_TOKEN=... python scripts/contrib_card.py --user Pai-88 --out dist/contributions.svg
@@ -121,7 +121,7 @@ def render(created_year: int, weeks: list, days: dict[str, int]) -> str:
     nonzero = sorted(c for c in days.values() if c > 0) or [1]
     q = lambda p: nonzero[min(len(nonzero) - 1, int(p * len(nonzero)))]
     cuts = [q(0.25), q(0.5), q(0.75)]
-    shades = ["#16130c", "#4a3a17", "#7d6125", "#b38b34", "#f1d27a"]
+    shades = ["#161b22", "#30363d", "#6e7681", "#9198a1", "#f0f6fc"]
 
     W, cell, gap = 1200, 14, 4
     grid_w = len(weeks) * (cell + gap) - gap
@@ -155,36 +155,35 @@ def render(created_year: int, weeks: list, days: dict[str, int]) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 460" width="{W}" height="460" role="img" aria-label="{total_all:,} contributions since {created_year}">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050505"/><stop offset="1" stop-color="#14110a"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a87b23"/><stop offset=".35" stop-color="#f3dc9a"/><stop offset=".5" stop-color="#fff6d8"/>
-      <stop offset=".65" stop-color="#f3dc9a"/><stop offset="1" stop-color="#a87b23"/></linearGradient>
+      <stop offset="0" stop-color="#8a8f98"/><stop offset=".35" stop-color="#e6edf3"/><stop offset=".5" stop-color="#ffffff"/>
+      <stop offset=".65" stop-color="#e6edf3"/><stop offset="1" stop-color="#8a8f98"/></linearGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <clipPath id="numClip"><text x="600" y="150" text-anchor="middle" font-family="Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif" font-size="88" font-weight="700">{total_all:,}</text></clipPath>
     <style>
-      .frame {{ fill: none; stroke: #d4af37; stroke-opacity: .35; }}
-      .eyebrow {{ font: 500 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 7px; fill: #b9a77f; }}
+      .frame {{ fill: none; stroke: #30363d; }}
+      .eyebrow {{ font: 500 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 7px; fill: #9198a1; }}
       .big {{ font: 700 88px Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', Georgia, serif; fill: url(#gold); }}
-      .since {{ font: italic 18px Didot, 'Bodoni 72', Georgia, serif; fill: #b9a77f; }}
-      .val {{ font: 600 32px Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif; fill: #f3dc9a; }}
-      .lab {{ font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 4px; fill: #8a7c5e; }}
-      .sep {{ stroke: #d4af37; stroke-opacity: .3; }}
-      .small {{ font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 2px; fill: #6f6550; }}
+      .since {{ font: italic 18px Didot, 'Bodoni 72', Georgia, serif; fill: #9198a1; }}
+      .val {{ font: 600 32px Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif; fill: #e6edf3; }}
+      .lab {{ font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 4px; fill: #7d8590; }}
+      .sep {{ stroke: #c9ced6; stroke-opacity: .3; }}
+      .small {{ font: 500 11px 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 2px; fill: #6e7681; }}
       .rise {{ opacity: 0; animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }}
       .c {{ opacity: 0; animation: pop .5s ease-out forwards; transform-box: fill-box; transform-origin: center; }}
       .hot {{ animation: pop .5s ease-out forwards, glow 3s ease-in-out 4s infinite; }}
       .glint {{ animation: glint 5s ease-in-out 1.5s infinite; transform: translateX(-400px); }}
       @keyframes rise {{ from {{ opacity: 0; transform: translateY(12px) }} to {{ opacity: 1; transform: none }} }}
       @keyframes pop {{ from {{ opacity: 0; transform: scale(.3) }} to {{ opacity: 1; transform: scale(1) }} }}
-      @keyframes glow {{ 0%,100% {{ fill: #f1d27a }} 50% {{ fill: #fff6d8 }} }}
+      @keyframes glow {{ 0%,100% {{ fill: #f0f6fc }} 50% {{ fill: #ffffff }} }}
       @keyframes glint {{ 0% {{ transform: translateX(-400px) }} 35%,100% {{ transform: translateX(1300px) }} }}
       @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} .rise, .c {{ opacity: 1 }} .glint {{ opacity: 0 }} }}
     </style>
   </defs>
-  <rect width="{W}" height="460" rx="18" fill="url(#bg)"/>
-  <rect class="frame" x="10" y="10" width="{W-20}" height="440" rx="12" stroke-width="1"/>
-  <rect class="frame" x="16" y="16" width="{W-32}" height="428" rx="9" stroke-width=".5"/>
+  <rect width="{W}" height="460" rx="12" fill="url(#bg)"/>
+  <rect class="frame" x=".5" y=".5" width="{W-1}" height="459" rx="12" stroke-width="1"/>
 
   <g class="rise" style="animation-delay:.1s"><text class="eyebrow" x="600" y="58" text-anchor="middle">TOTAL CONTRIBUTIONS</text></g>
   <g class="rise" style="animation-delay:.3s"><text class="big" x="600" y="150" text-anchor="middle">{total_all:,}</text></g>

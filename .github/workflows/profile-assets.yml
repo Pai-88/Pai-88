@@ -35,13 +35,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/contrib_card.py --user "${{ github.repository_owner }}" --out dist/contributions.svg
 
-      - name: Gold contribution snake
+      - name: Contribution snake
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake-gold-dark.svg?color_snake=#f3dc9a&color_dots=#16130c,#4a3a17,#7d6125,#b38b34,#f1d27a
-            dist/github-snake-gold-light.svg?color_snake=#a87b23&color_dots=#ece6d6,#e2cf98,#cfad55,#b38b34,#7d6125
+            dist/github-snake-mono-dark.svg?color_snake=#e6edf3&color_dots=#161b22,#30363d,#6e7681,#9198a1,#f0f6fc
+            dist/github-snake-mono-light.svg?color_snake=#8a8f98&color_dots=#ebedf0,#c9ced6,#9aa0a9,#9198a1,#6e7681
 
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v4
